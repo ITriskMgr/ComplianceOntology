@@ -1,0 +1,21 @@
+# cao:CAO_0000095 = derivedFromProvision (derived from provision)
+# cao:CAO_0000114 = effectiveFrom (effective from)
+# cao:CAO_0000115 = effectiveTo (effective to)
+# cao:CAO_0000107 = hasRecurrence (has recurrence)
+# cao:CAO_0000088 = inVersion (in version)
+# cao:CAO_0000098 = supersedesRequirement (supersedes requirement)
+# cao:CAO_0000117 = versionLabel (version label)
+# AT-04 (a): which version of a duty is in effect on a date. The chain starts at the first requirement version.
+# Parameters: %ROOT% (first requirement version IRI), %ONDATE% (date).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?reqLabel ?recurrence ?versionLabel ?effectiveFrom ?effectiveTo
+WHERE {
+  ?req cao:CAO_0000098* %ROOT% ; cao:CAO_0000114 ?effectiveFrom ; cao:CAO_0000107 ?r ; cao:CAO_0000095 ?p ; rdfs:label ?reqLabel .
+  ?p cao:CAO_0000088 ?v . ?v cao:CAO_0000117 ?versionLabel .
+  ?r rdfs:label ?recurrence . FILTER(lang(?recurrence) = "en")
+  OPTIONAL { ?req cao:CAO_0000115 ?effectiveTo }
+  FILTER(?effectiveFrom <= "%ONDATE%"^^xsd:date && (!BOUND(?effectiveTo) || ?effectiveTo >= "%ONDATE%"^^xsd:date))
+}

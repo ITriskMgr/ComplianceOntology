@@ -1,0 +1,3 @@
+# Invalid case: satisfied-without-evidence
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: A satisfied finding needs supporting evidence.
+REMOVE <https://leger.ca/cao/fixture/FA_Q1_1> cao:CAO_0000188 <https://leger.ca/cao/fixture/UA_Q1_1>

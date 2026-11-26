@@ -1,0 +1,26 @@
+# cao:CAO_0000123 = applicabilityOutcome (has applicability outcome)
+# cao:CAO_0000119 = decidesRequirement (decides requirement)
+# cao:CAO_0000095 = derivedFromProvision (derived from provision)
+# cao:CAO_0000124 = determinationOutcome (has determination outcome)
+# cao:CAO_0000088 = inVersion (in version)
+# cao:CAO_0000192 = informationCutoff (information cut-off)
+# cao:CAO_0000191 = issuedOn (issued on)
+# cao:CAO_0000131 = recordedOn (recorded on)
+# cao:CAO_0000193 = reportsDecision (reports decision)
+# cao:CAO_0000117 = versionLabel (version label)
+# AT-04 (b) and AT-07: what an issued report contained, with the requirement version and instrument version behind each decision.
+# Parameter: %RPT% (report IRI).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?reportLabel ?issued ?cutoff ?decision ?reqLabel ?versionLabel ?recorded ?result
+WHERE {
+  %RPT% rdfs:label ?reportLabel ; cao:CAO_0000191 ?issued ; cao:CAO_0000192 ?cutoff ; cao:CAO_0000193 ?decision .
+  ?decision cao:CAO_0000119 ?req ; cao:CAO_0000131 ?recorded .
+  ?req rdfs:label ?reqLabel ; cao:CAO_0000095 ?p . ?p cao:CAO_0000088 ?v . ?v cao:CAO_0000117 ?versionLabel .
+  OPTIONAL { ?decision cao:CAO_0000124 ?o . ?o rdfs:label ?dl . FILTER(lang(?dl) = "en") }
+  OPTIONAL { ?decision cao:CAO_0000123 ?a . ?a rdfs:label ?al . FILTER(lang(?al) = "en") }
+  BIND(COALESCE(?dl, ?al) AS ?result)
+}
+ORDER BY ?recorded ?decision

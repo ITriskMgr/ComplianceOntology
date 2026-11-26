@@ -1,0 +1,28 @@
+# cao:CAO_0000042 = ComplianceDetermination (compliance determination)
+# cao:CAO_0000189 = basedOnFinding (based on finding)
+# cao:CAO_0000168 = collectedOn (collected on)
+# cao:CAO_0000119 = decidesRequirement (decides requirement)
+# cao:CAO_0000124 = determinationOutcome (has determination outcome)
+# cao:CAO_0000188 = hasEvidenceUse (has evidence use)
+# cao:CAO_0000122 = hasScope (has scope)
+# cao:CAO_0000129 = periodStart (period start)
+# cao:CAO_0000131 = recordedOn (recorded on)
+# cao:CAO_0000132 = supersedes (supersedes)
+# cao:CAO_0000175 = usesEvidence (uses evidence)
+# AT-07: the determination for a duty, scope and period as known on a date, with the decision date and the evidence behind it.
+# Parameters: %REQ% (requirement IRI), %SCOPE% (IRI), %PSTART% (date), %ASOF% (date).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT DISTINCT ?determination ?decision ?recorded ?supersedes ?evidence ?evidenceCollected
+WHERE {
+  ?decision a cao:CAO_0000042 ; cao:CAO_0000119 %REQ% ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000129 "%PSTART%"^^xsd:date ;
+            cao:CAO_0000124 ?o ; cao:CAO_0000131 ?recorded .
+  FILTER(?recorded <= "%ASOF%"^^xsd:date)
+  FILTER NOT EXISTS { ?n1 cao:CAO_0000132 ?decision ; cao:CAO_0000131 ?nr1 . FILTER(?nr1 <= "%ASOF%"^^xsd:date) }
+  ?o rdfs:label ?determination . FILTER(lang(?determination) = "en")
+  OPTIONAL { ?decision cao:CAO_0000132 ?supersedes }
+  OPTIONAL { ?decision cao:CAO_0000189 ?f . ?f cao:CAO_0000188 ?u . ?u cao:CAO_0000175 ?evidence . ?evidence cao:CAO_0000168 ?evidenceCollected }
+}
+ORDER BY ?evidence

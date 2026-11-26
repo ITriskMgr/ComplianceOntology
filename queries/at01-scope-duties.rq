@@ -1,0 +1,43 @@
+# cao:CAO_0000041 = ApplicabilityDecision (applicability decision)
+# cao:CAO_0000067 = Assessment (assessment)
+# cao:CAO_0000042 = ComplianceDetermination (compliance determination)
+# cao:CAO_0000220 = OutcomeApplicable (applicable)
+# cao:CAO_0000123 = applicabilityOutcome (has applicability outcome)
+# cao:CAO_0000179 = assessesRequirement (assesses requirement)
+# cao:CAO_0000119 = decidesRequirement (decides requirement)
+# cao:CAO_0000124 = determinationOutcome (has determination outcome)
+# cao:CAO_0000122 = hasScope (has scope)
+# cao:CAO_0000130 = periodEnd (period end)
+# cao:CAO_0000129 = periodStart (period start)
+# cao:CAO_0000131 = recordedOn (recorded on)
+# cao:CAO_0000132 = supersedes (supersedes)
+# cao:CAO_0000182 = workflowState (has workflow state)
+# AT-01 / reporting: duties that apply to a scope in a period, with assessment state and determination, as known on %ASOF%.
+# Parameters: %SCOPE% (IRI), %PSTART%, %PEND% (dates), %ASOF% (date the information was known).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?reqLabel ?pstart ?pend ?state ?determination
+WHERE {
+  ?ad a cao:CAO_0000041 ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000119 ?req ; cao:CAO_0000123 cao:CAO_0000220 ;
+      cao:CAO_0000129 ?pstart ; cao:CAO_0000130 ?pend ; cao:CAO_0000131 ?adr .
+  FILTER(?adr <= "%ASOF%"^^xsd:date && ?pstart <= "%PEND%"^^xsd:date && ?pend >= "%PSTART%"^^xsd:date)
+  FILTER NOT EXISTS { ?n1 cao:CAO_0000132 ?ad ; cao:CAO_0000131 ?nr1 . FILTER(?nr1 <= "%ASOF%"^^xsd:date) }
+  ?req rdfs:label ?reqLabel .
+  OPTIONAL {
+    ?asm a cao:CAO_0000067 ; cao:CAO_0000179 ?req ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000129 ?pstart ; cao:CAO_0000130 ?pend ;
+         cao:CAO_0000182 ?st ; cao:CAO_0000131 ?ar .
+    FILTER(?ar <= "%ASOF%"^^xsd:date)
+    FILTER NOT EXISTS { ?n2 cao:CAO_0000132 ?asm ; cao:CAO_0000131 ?nr2 . FILTER(?nr2 <= "%ASOF%"^^xsd:date) }
+    ?st rdfs:label ?state . FILTER(lang(?state) = "en")
+  }
+  OPTIONAL {
+    ?cd a cao:CAO_0000042 ; cao:CAO_0000119 ?req ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000129 ?pstart ; cao:CAO_0000130 ?pend ;
+        cao:CAO_0000124 ?do ; cao:CAO_0000131 ?cr .
+    FILTER(?cr <= "%ASOF%"^^xsd:date)
+    FILTER NOT EXISTS { ?n3 cao:CAO_0000132 ?cd ; cao:CAO_0000131 ?nr3 . FILTER(?nr3 <= "%ASOF%"^^xsd:date) }
+    ?do rdfs:label ?determination . FILTER(lang(?determination) = "en")
+  }
+}
+ORDER BY ?pstart ?reqLabel

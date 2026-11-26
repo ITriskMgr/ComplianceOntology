@@ -1,0 +1,53 @@
+# cao:CAO_0000049 = AccountabilityAssignment (accountability assignment)
+# cao:CAO_0000041 = ApplicabilityDecision (applicability decision)
+# cao:CAO_0000052 = ControlCoverage (control coverage)
+# cao:CAO_0000238 = RoleDutyHolder (legal duty holder)
+# cao:CAO_0000142 = assignedAgent (assigned agent)
+# cao:CAO_0000089 = authoritativeReference (authoritative reference)
+# cao:CAO_0000189 = basedOnFinding (based on finding)
+# cao:CAO_0000150 = coverageByImplementation (coverage by implementation)
+# cao:CAO_0000153 = coverageLevel (has coverage level)
+# cao:CAO_0000149 = coversCriterion (covers criterion)
+# cao:CAO_0000128 = decidedBy (decided by)
+# cao:CAO_0000119 = decidesRequirement (decides requirement)
+# cao:CAO_0000095 = derivedFromProvision (derived from provision)
+# cao:CAO_0000124 = determinationOutcome (has determination outcome)
+# cao:CAO_0000114 = effectiveFrom (effective from)
+# cao:CAO_0000186 = findingCriterion (finding criterion)
+# cao:CAO_0000155 = gapDescription (gap description)
+# cao:CAO_0000097 = hasCriterion (has criterion)
+# cao:CAO_0000188 = hasEvidenceUse (has evidence use)
+# cao:CAO_0000154 = hasGap (has gap)
+# cao:CAO_0000143 = hasRoleType (has role type)
+# cao:CAO_0000122 = hasScope (has scope)
+# cao:CAO_0000088 = inVersion (in version)
+# cao:CAO_0000092 = interpretationText (interpretation text)
+# cao:CAO_0000129 = periodStart (period start)
+# cao:CAO_0000127 = rationale (rationale)
+# cao:CAO_0000131 = recordedOn (recorded on)
+# cao:CAO_0000090 = sourceWording (source wording)
+# cao:CAO_0000175 = usesEvidence (uses evidence)
+# cao:CAO_0000120 = usesInterpretation (uses interpretation)
+# Release gate: trace a conclusion to its governing provision, interpretation, applicability rationale, accountable party,
+# deployed control, evidence, determination and unresolved gaps. Parameter: %DET% (determination IRI).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT DISTINCT ?determination ?recorded ?decidedBy ?provisionRef ?instrumentVersion ?versionEffectiveFrom ?wording ?interpretation
+                ?applicabilityRationale ?applicabilityRecorded ?dutyHolder ?control ?coverage ?criterion ?evidence ?gap
+WHERE {
+  %DET% cao:CAO_0000124 ?o ; cao:CAO_0000131 ?recorded ; cao:CAO_0000128 ?by ; cao:CAO_0000119 ?req ;
+        cao:CAO_0000120 ?i ; cao:CAO_0000122 ?scope ; cao:CAO_0000129 ?ps ; cao:CAO_0000189 ?f .
+  ?o rdfs:label ?determination . FILTER(lang(?determination) = "en")
+  ?by rdfs:label ?decidedBy .
+  ?req cao:CAO_0000095 ?p ; cao:CAO_0000097 ?crit . ?crit rdfs:label ?criterion .
+  ?p cao:CAO_0000089 ?provisionRef ; cao:CAO_0000090 ?wording ; cao:CAO_0000088 ?v . FILTER(lang(?wording) = "en")
+  ?v rdfs:label ?instrumentVersion ; cao:CAO_0000114 ?versionEffectiveFrom .
+  ?i cao:CAO_0000092 ?interpretation . FILTER(lang(?interpretation) = "en")
+  ?ad a cao:CAO_0000041 ; cao:CAO_0000119 ?req ; cao:CAO_0000122 ?scope ; cao:CAO_0000129 ?ps ; cao:CAO_0000127 ?applicabilityRationale ; cao:CAO_0000131 ?applicabilityRecorded .
+  ?asg a cao:CAO_0000049 ; cao:CAO_0000122 ?scope ; cao:CAO_0000143 cao:CAO_0000238 ; cao:CAO_0000142 ?dh . ?dh rdfs:label ?dutyHolder .
+  ?f cao:CAO_0000186 ?crit ; cao:CAO_0000188 ?u . ?u cao:CAO_0000175 ?ev . ?ev rdfs:label ?evidence .
+  OPTIONAL { ?cov a cao:CAO_0000052 ; cao:CAO_0000149 ?crit ; cao:CAO_0000153 ?cl ; cao:CAO_0000150 ?ci . ?ci rdfs:label ?control . ?cl rdfs:label ?coverage . FILTER(lang(?coverage) = "en")
+             OPTIONAL { ?cov cao:CAO_0000154 ?g . ?g cao:CAO_0000155 ?gap } }
+}

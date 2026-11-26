@@ -1,0 +1,3 @@
+# Invalid case: determination-missing-requirement-version
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: A decision names the requirement version it concerns.
+REMOVE <https://leger.ca/cao/fixture/CDA_Review_Q1> cao:CAO_0000119 <https://leger.ca/cao/fixture/ReqA_Review_v1>

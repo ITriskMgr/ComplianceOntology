@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use CAO, please cite it as below."
+title: "Compliance Assurance Ontology (CAO)"
+version: 0.1.0
+date-released: 2026-11-26
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/ITriskMgr/ComplianceOntology"
+authors:
+  - family-names: "Léger"
+    given-names: "Marc-André"
+abstract: "An OWL 2 ontology for compliance assurance: how obligations from contracts, laws and standards are interpreted, applied to a scope, covered by controls, evidenced, assessed and reported, with time, change and accountability kept explicit. Aligned to BFO-2020 with English and French labels. A first draft; all terms are proposed pending expert review."
+keywords: [ontology, OWL 2, compliance, assurance, requirements, controls, evidence, BFO, SHACL]

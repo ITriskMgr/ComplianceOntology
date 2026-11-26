@@ -1,0 +1,236 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cao: <https://leger.ca/cao/> .
+@prefix shp: <https://leger.ca/cao/shapes/> .
+
+# SHACL shapes for CAO. A violation is a data-quality issue. A compliance finding is different:
+# it needs a criterion, a scope and a rationale, which the Finding shape enforces.
+# Generated from src/templates/shapes.ttl.tpl by src/build.py.
+
+shp:Prefixes a owl:Ontology ;
+    sh:declare [ sh:prefix "cao" ; sh:namespace "https://leger.ca/cao/"^^xsd:anyURI ] ,
+               [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
+               [ sh:prefix "rdf" ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+               [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+shp:InstrumentShape a sh:NodeShape ; sh:targetClass cao:CAO_0000001 ;
+    sh:property [ sh:path dcterms:title ; sh:minCount 1 ; sh:message "An instrument needs a title." ] ;
+    sh:property [ sh:path cao:CAO_0000083 ; sh:minCount 1 ; sh:message "An instrument needs a jurisdiction." ] ;
+    sh:or ( [ sh:path cao:CAO_0000081 ; sh:minCount 1 ] [ sh:path cao:CAO_0000082 ; sh:minCount 1 ] ) ;
+    sh:message "An instrument needs an issuer or contracting parties." .
+
+shp:InstrumentVersionShape a sh:NodeShape ; sh:targetClass cao:CAO_0000009 ;
+    sh:property [ sh:path cao:CAO_0000080 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000001 ; sh:message "A version belongs to exactly one instrument." ] ;
+    sh:property [ sh:path cao:CAO_0000117 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dcterms:language ; sh:minCount 1 ; sh:message "A version has a language." ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:lessThanOrEquals cao:CAO_0000115 ] .
+
+shp:ProvisionShape a sh:NodeShape ; sh:targetClass cao:CAO_0000010 ;
+    sh:property [ sh:path cao:CAO_0000088 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000009 ; sh:message "A provision is anchored to one specific instrument version." ] ;
+    sh:property [ sh:path cao:CAO_0000089 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000090 ; sh:minCount 1 ] .
+
+shp:InterpretationShape a sh:NodeShape ; sh:targetClass cao:CAO_0000011 ;
+    sh:property [ sh:path cao:CAO_0000091 ; sh:minCount 1 ; sh:class cao:CAO_0000010 ] ;
+    sh:property [ sh:path cao:CAO_0000092 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000206 ; sh:minCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000208 ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Interpretation not yet approved." ] .
+
+shp:BindingBasisShape a sh:NodeShape ; sh:targetClass cao:CAO_0000012 ;
+    sh:property [ sh:path cao:CAO_0000086 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000085 ; sh:minCount 1 ; sh:class cao:CAO_0000009 ] ;
+    sh:property [ sh:path cao:CAO_0000087 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000013 ] ;
+    sh:property [ sh:path cao:CAO_0000127 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shp:RequirementShape a sh:NodeShape ; sh:targetClass cao:CAO_0000018 ;
+    sh:property [ sh:path cao:CAO_0000095 ; sh:minCount 1 ; sh:class cao:CAO_0000010 ] ;
+    sh:property [ sh:path cao:CAO_0000096 ; sh:minCount 1 ; sh:class cao:CAO_0000011 ] ;
+    sh:property [ sh:path cao:CAO_0000099 ; sh:minCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000103 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000104 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000105 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000097 ; sh:minCount 1 ; sh:class cao:CAO_0000023 ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:lessThanOrEquals cao:CAO_0000115 ] ;
+    sh:property [ sh:path cao:CAO_0000206 ; sh:minCount 1 ] .
+
+shp:AssessmentCriterionShape a sh:NodeShape ; sh:targetClass cao:CAO_0000023 ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+
+shp:FactShape a sh:NodeShape ; sh:targetClass cao:CAO_0000026 ;
+    sh:property [ sh:path cao:CAO_0000133 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000134 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000135 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000131 ; sh:minCount 1 ; sh:datatype xsd:date ; sh:message "A fact records when it became known, apart from when it was true." ] .
+
+shp:ScopeShape a sh:NodeShape ; sh:targetClass cao:CAO_0000033 ;
+    sh:property [ sh:path cao:CAO_0000137 ; sh:minCount 1 ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] .
+
+shp:PopulationShape a sh:NodeShape ; sh:targetClass cao:CAO_0000034 ;
+    sh:property [ sh:path cao:CAO_0000140 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path cao:CAO_0000131 ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shp:DeadlineShape a sh:NodeShape ; sh:targetClass cao:CAO_0000038 ;
+    sh:property [ sh:path cao:CAO_0000109 ; sh:minCount 1 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A deadline started by an event must state why that event was chosen." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000110 ?e . FILTER NOT EXISTS { $this cao:CAO_0000111 ?b } }" ] .
+
+shp:DecisionShape a sh:NodeShape ; sh:targetClass cao:CAO_0000040 ;
+    sh:property [ sh:path cao:CAO_0000119 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000018 ; sh:message "A decision names the requirement version it concerns." ] ;
+    sh:property [ sh:path cao:CAO_0000120 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000011 ; sh:message "A decision names the interpretation it applied." ] ;
+    sh:property [ sh:path cao:CAO_0000121 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000122 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000033 ; sh:message "A decision names its scope." ] ;
+    sh:property [ sh:path cao:CAO_0000127 ; sh:minCount 1 ; sh:message "A decision states its rationale." ] ;
+    sh:property [ sh:path cao:CAO_0000129 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000130 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000129 ; sh:lessThanOrEquals cao:CAO_0000130 ] ;
+    sh:property [ sh:path cao:CAO_0000131 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "A decision records the date it was recorded." ] ;
+    sh:property [ sh:path cao:CAO_0000128 ; sh:minCount 1 ; sh:class cao:CAO_0000015 ; sh:message "A decision names the responsible party." ] ;
+    sh:property [ sh:path cao:CAO_0000206 ; sh:minCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000208 ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Decision not yet approved." ] .
+
+shp:ApplicabilityDecisionShape a sh:NodeShape ; sh:targetClass cao:CAO_0000041 ;
+    sh:property [ sh:path cao:CAO_0000123 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000043 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "An undetermined applicability decision must identify the missing fact." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000123 cao:CAO_0000222 . FILTER NOT EXISTS { $this cao:CAO_0000126 ?m } }" ] .
+
+shp:ComplianceDeterminationShape a sh:NodeShape ; sh:targetClass cao:CAO_0000042 ;
+    sh:property [ sh:path cao:CAO_0000124 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000044 ] ;
+    sh:property [ sh:path cao:CAO_0000190 ; sh:minCount 1 ; sh:class cao:CAO_0000067 ] ;
+    sh:property [ sh:path cao:CAO_0000189 ; sh:minCount 1 ; sh:class cao:CAO_0000070 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A satisfied determination needs a finding with supporting evidence." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000124 cao:CAO_0000223 . FILTER NOT EXISTS { $this cao:CAO_0000189 ?f . ?f cao:CAO_0000188 ?u . ?u cao:CAO_0000177 cao:CAO_0000258 } }" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A satisfied determination cannot rest on a finding that is not satisfied." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000124 cao:CAO_0000223 ; cao:CAO_0000189 ?f . ?f cao:CAO_0000187 ?o . FILTER(?o != cao:CAO_0000223) }" ] .
+
+shp:AccountabilityShape a sh:NodeShape ; sh:targetClass cao:CAO_0000049 ;
+    sh:property [ sh:path cao:CAO_0000142 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000143 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000048 ] ;
+    sh:property [ sh:path cao:CAO_0000122 ; sh:minCount 1 ; sh:class cao:CAO_0000033 ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000144 ; sh:class cao:CAO_0000049 ] .
+
+shp:ControlImplementationShape a sh:NodeShape ; sh:targetClass cao:CAO_0000051 ;
+    sh:property [ sh:path cao:CAO_0000147 ; sh:minCount 1 ; sh:class cao:CAO_0000050 ] ;
+    sh:property [ sh:path cao:CAO_0000148 ; sh:minCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000122 ; sh:minCount 1 ; sh:class cao:CAO_0000033 ] .
+
+shp:ControlCoverageShape a sh:NodeShape ; sh:targetClass cao:CAO_0000052 ;
+    sh:property [ sh:path cao:CAO_0000149 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000023 ; sh:message "A coverage record names the specific criterion covered." ] ;
+    sh:property [ sh:path cao:CAO_0000153 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000045 ] ;
+    sh:or ( [ sh:path cao:CAO_0000150 ; sh:minCount 1 ] [ sh:path cao:CAO_0000151 ; sh:minCount 1 ] ) ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "Partial coverage must identify the remaining gap." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000153 cao:CAO_0000227 . FILTER NOT EXISTS { $this cao:CAO_0000154 ?g } }" ] .
+
+shp:GapShape a sh:NodeShape ; sh:targetClass cao:CAO_0000053 ;
+    sh:property [ sh:path cao:CAO_0000155 ; sh:minCount 1 ] .
+
+shp:MappingShape a sh:NodeShape ; sh:targetClass cao:CAO_0000056 ;
+    sh:property [ sh:path cao:CAO_0000156 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000157 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000158 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000009 ; sh:message "A mapping names the source version." ] ;
+    sh:property [ sh:path cao:CAO_0000159 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000009 ; sh:message "A mapping names the target version." ] ;
+    sh:property [ sh:path cao:CAO_0000160 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000057 ] ;
+    sh:property [ sh:path cao:CAO_0000161 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000058 ] ;
+    sh:property [ sh:path cao:CAO_0000127 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000207 ; sh:minCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000131 ; sh:minCount 1 ; sh:datatype xsd:date ] .
+
+shp:MappingDifferenceShape a sh:NodeShape ; sh:targetClass cao:CAO_0000059 ;
+    sh:property [ sh:path cao:CAO_0000163 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000060 ] ;
+    sh:property [ sh:path cao:CAO_0000164 ; sh:minCount 1 ] .
+
+shp:EvidenceShape a sh:NodeShape ; sh:targetClass cao:CAO_0000061 ;
+    sh:property [ sh:path cao:CAO_0000165 ; sh:minCount 1 ; sh:message "Evidence names its origin." ] ;
+    sh:property [ sh:path cao:CAO_0000166 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cao:CAO_0000167 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000064 ] ;
+    sh:property [ sh:path cao:CAO_0000168 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000169 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000170 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000169 ; sh:lessThanOrEquals cao:CAO_0000170 ] ;
+    sh:property [ sh:path cao:CAO_0000171 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000065 ] ;
+    sh:property [ sh:path cao:CAO_0000173 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000066 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "Evidence drawn from a sample must describe the sample." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000171 cao:CAO_0000266 . FILTER NOT EXISTS { $this cao:CAO_0000172 ?d } }" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "Restricted evidence must give a controlled reference instead of the material." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000173 cao:CAO_0000270 . FILTER NOT EXISTS { $this cao:CAO_0000174 ?r } }" ] .
+
+shp:EvidenceUseShape a sh:NodeShape ; sh:targetClass cao:CAO_0000062 ;
+    sh:property [ sh:path cao:CAO_0000175 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000061 ] ;
+    sh:property [ sh:path cao:CAO_0000176 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000023 ] ;
+    sh:property [ sh:path cao:CAO_0000177 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000063 ] ;
+    sh:property [ sh:path cao:CAO_0000178 ; sh:minCount 1 ; sh:message "State how the evidence supports or contradicts the criterion." ] .
+
+shp:AssessmentShape a sh:NodeShape ; sh:targetClass cao:CAO_0000067 ;
+    sh:property [ sh:path cao:CAO_0000179 ; sh:minCount 1 ; sh:class cao:CAO_0000018 ] ;
+    sh:property [ sh:path cao:CAO_0000180 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000181 ; sh:minCount 1 ; sh:class cao:CAO_0000068 ] ;
+    sh:property [ sh:path cao:CAO_0000122 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000033 ] ;
+    sh:property [ sh:path cao:CAO_0000129 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000130 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000129 ; sh:lessThanOrEquals cao:CAO_0000130 ] ;
+    sh:property [ sh:path cao:CAO_0000182 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000046 ] ;
+    sh:property [ sh:path cao:CAO_0000131 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A completed assessment must have at least one finding." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000182 cao:CAO_0000232 . FILTER NOT EXISTS { $this cao:CAO_0000184 ?f } }" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A planned assessment cannot have findings yet." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000182 cao:CAO_0000230 ; cao:CAO_0000184 ?f }" ] .
+
+shp:FindingShape a sh:NodeShape ; sh:targetClass cao:CAO_0000070 ;
+    sh:property [ sh:path cao:CAO_0000186 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000023 ; sh:message "A finding names its criterion." ] ;
+    sh:property [ sh:path cao:CAO_0000187 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000044 ] ;
+    sh:property [ sh:path cao:CAO_0000127 ; sh:minCount 1 ; sh:message "A finding states its assessment rationale." ] ;
+    sh:property [ sh:path cao:CAO_0000122 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000033 ; sh:message "A finding names its scope." ] ;
+    sh:property [ sh:path cao:CAO_0000129 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000130 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000188 ; sh:minCount 1 ; sh:class cao:CAO_0000062 ; sh:message "A finding identifies the evidence used." ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A satisfied finding needs supporting evidence." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000187 cao:CAO_0000223 . FILTER NOT EXISTS { $this cao:CAO_0000188 ?u . ?u cao:CAO_0000177 cao:CAO_0000258 } }" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "An inconclusive finding must identify the missing or insufficient evidence." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000187 cao:CAO_0000225 . FILTER NOT EXISTS { $this cao:CAO_0000154 ?g } }" ] .
+
+shp:IssuedReportShape a sh:NodeShape ; sh:targetClass cao:CAO_0000071 ;
+    sh:property [ sh:path cao:CAO_0000191 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000192 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000193 ; sh:minCount 1 ; sh:class cao:CAO_0000040 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A report cannot include a decision recorded after its information cut-off." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000192 ?c ; cao:CAO_0000193 ?d . ?d cao:CAO_0000131 ?r . FILTER(?r > ?c) }" ] .
+
+shp:ComplianceExceptionShape a sh:NodeShape ; sh:targetClass cao:CAO_0000072 ;
+    sh:property [ sh:path cao:CAO_0000194 ; sh:minCount 1 ; sh:class cao:CAO_0000018 ] ;
+    sh:property [ sh:path cao:CAO_0000195 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000122 ; sh:minCount 1 ; sh:class cao:CAO_0000033 ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000114 ; sh:lessThanOrEquals cao:CAO_0000115 ] ;
+    sh:property [ sh:path cao:CAO_0000198 ; sh:minCount 1 ; sh:message "An exception states the limits of the authority of its grantor." ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "An exception that requires approval must record its approval status." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000196 ?a . FILTER NOT EXISTS { $this cao:CAO_0000197 ?s } }" ] .
+
+shp:CorrectiveActionShape a sh:NodeShape ; sh:targetClass cao:CAO_0000078 ;
+    sh:property [ sh:path cao:CAO_0000201 ; sh:minCount 1 ; sh:class cao:CAO_0000070 ] ;
+    sh:property [ sh:path cao:CAO_0000148 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000015 ] ;
+    sh:property [ sh:path cao:CAO_0000108 ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path cao:CAO_0000202 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class cao:CAO_0000079 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:prefixes shp:Prefixes ;
+        sh:message "A closed corrective action needs a completion date, a verification date and a verifier." ;
+        sh:select "SELECT $this WHERE { $this cao:CAO_0000202 cao:CAO_0000276 . FILTER ( NOT EXISTS { $this cao:CAO_0000203 ?a } || NOT EXISTS { $this cao:CAO_0000204 ?b } || NOT EXISTS { $this cao:CAO_0000205 ?c } ) }" ] .

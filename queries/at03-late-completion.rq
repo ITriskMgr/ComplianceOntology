@@ -1,0 +1,41 @@
+# cao:CAO_0000067 = Assessment (assessment)
+# cao:CAO_0000042 = ComplianceDetermination (compliance determination)
+# cao:CAO_0000078 = CorrectiveAction (corrective action)
+# cao:CAO_0000259 = EvContradicts (contradicts)
+# cao:CAO_0000202 = actionStatus (has action status)
+# cao:CAO_0000201 = addressesFinding (addresses finding)
+# cao:CAO_0000179 = assessesRequirement (assesses requirement)
+# cao:CAO_0000203 = completedOn (completed on)
+# cao:CAO_0000119 = decidesRequirement (decides requirement)
+# cao:CAO_0000124 = determinationOutcome (has determination outcome)
+# cao:CAO_0000108 = dueOn (due on)
+# cao:CAO_0000166 = evidenceAbout (evidence about)
+# cao:CAO_0000177 = evidenceRelation (has evidence relation)
+# cao:CAO_0000106 = hasDeadline (has deadline)
+# cao:CAO_0000188 = hasEvidenceUse (has evidence use)
+# cao:CAO_0000184 = hasFinding (has finding)
+# cao:CAO_0000122 = hasScope (has scope)
+# cao:CAO_0000118 = occurredOn (occurred on)
+# cao:CAO_0000129 = periodStart (period start)
+# cao:CAO_0000175 = usesEvidence (uses evidence)
+# cao:CAO_0000204 = verifiedOn (verified on)
+# AT-03: deadline, actual completion, determination and corrective action for one duty, scope and period.
+# Parameters: %REQ% (requirement IRI), %SCOPE% (IRI), %PSTART% (date).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?deadline ?completed ?determination ?actionStatus ?actionCompleted ?actionVerified
+WHERE {
+  ?asm a cao:CAO_0000067 ; cao:CAO_0000179 %REQ% ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000129 "%PSTART%"^^xsd:date ;
+       cao:CAO_0000106 ?dl ; cao:CAO_0000184 ?f .
+  ?dl cao:CAO_0000108 ?deadline .
+  ?f cao:CAO_0000188 ?u . ?u cao:CAO_0000177 cao:CAO_0000259 ; cao:CAO_0000175 ?ev .
+  ?ev cao:CAO_0000166 ?act . ?act cao:CAO_0000118 ?completed .
+  ?cd a cao:CAO_0000042 ; cao:CAO_0000119 %REQ% ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000129 "%PSTART%"^^xsd:date ; cao:CAO_0000124 ?o .
+  ?o rdfs:label ?determination . FILTER(lang(?determination) = "en")
+  OPTIONAL {
+    ?ca a cao:CAO_0000078 ; cao:CAO_0000201 ?f ; cao:CAO_0000202 ?st ; cao:CAO_0000203 ?actionCompleted ; cao:CAO_0000204 ?actionVerified .
+    ?st rdfs:label ?actionStatus . FILTER(lang(?actionStatus) = "en")
+  }
+}

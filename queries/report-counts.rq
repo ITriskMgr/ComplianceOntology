@@ -1,0 +1,48 @@
+# cao:CAO_0000041 = ApplicabilityDecision (applicability decision)
+# cao:CAO_0000067 = Assessment (assessment)
+# cao:CAO_0000042 = ComplianceDetermination (compliance determination)
+# cao:CAO_0000224 = DetBreached (breached)
+# cao:CAO_0000220 = OutcomeApplicable (applicable)
+# cao:CAO_0000222 = OutcomeUndetermined (undetermined)
+# cao:CAO_0000232 = StateCompleted (completed)
+# cao:CAO_0000123 = applicabilityOutcome (has applicability outcome)
+# cao:CAO_0000179 = assessesRequirement (assesses requirement)
+# cao:CAO_0000119 = decidesRequirement (decides requirement)
+# cao:CAO_0000124 = determinationOutcome (has determination outcome)
+# cao:CAO_0000122 = hasScope (has scope)
+# cao:CAO_0000130 = periodEnd (period end)
+# cao:CAO_0000129 = periodStart (period start)
+# cao:CAO_0000131 = recordedOn (recorded on)
+# cao:CAO_0000132 = supersedes (supersedes)
+# cao:CAO_0000182 = workflowState (has workflow state)
+# Reporting rules (handoff section 3): applicable requirements, completed assessments, breaches and undetermined applicability as distinct counts.
+# Each requirement is counted once per scope and period window, using the latest record as known on %ASOF%.
+# Any rate must name its denominator: completion rate = completed / applicable.
+# Parameters: %SCOPE% (IRI), %PSTART%, %PEND% (dates), %ASOF% (date).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?applicable ?completed ?breached ?undetermined (?applicable AS ?completionRateDenominator)
+WHERE {
+  { SELECT (COUNT(DISTINCT ?r1) AS ?applicable) WHERE {
+      ?d1 a cao:CAO_0000041 ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000119 ?r1 ; cao:CAO_0000123 cao:CAO_0000220 ;
+          cao:CAO_0000129 ?s1 ; cao:CAO_0000130 ?e1 ; cao:CAO_0000131 ?x1 .
+      FILTER(?x1 <= "%ASOF%"^^xsd:date && ?s1 <= "%PEND%"^^xsd:date && ?e1 >= "%PSTART%"^^xsd:date)
+      FILTER NOT EXISTS { ?n1 cao:CAO_0000132 ?d1 ; cao:CAO_0000131 ?nr1 . FILTER(?nr1 <= "%ASOF%"^^xsd:date) } } }
+  { SELECT (COUNT(DISTINCT ?r2) AS ?completed) WHERE {
+      ?d2 a cao:CAO_0000067 ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000179 ?r2 ; cao:CAO_0000182 cao:CAO_0000232 ;
+          cao:CAO_0000129 ?s2 ; cao:CAO_0000130 ?e2 ; cao:CAO_0000131 ?x2 .
+      FILTER(?x2 <= "%ASOF%"^^xsd:date && ?s2 <= "%PEND%"^^xsd:date && ?e2 >= "%PSTART%"^^xsd:date)
+      FILTER NOT EXISTS { ?n2 cao:CAO_0000132 ?d2 ; cao:CAO_0000131 ?nr2 . FILTER(?nr2 <= "%ASOF%"^^xsd:date) } } }
+  { SELECT (COUNT(DISTINCT ?r3) AS ?breached) WHERE {
+      ?d3 a cao:CAO_0000042 ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000119 ?r3 ; cao:CAO_0000124 cao:CAO_0000224 ;
+          cao:CAO_0000129 ?s3 ; cao:CAO_0000130 ?e3 ; cao:CAO_0000131 ?x3 .
+      FILTER(?x3 <= "%ASOF%"^^xsd:date && ?s3 <= "%PEND%"^^xsd:date && ?e3 >= "%PSTART%"^^xsd:date)
+      FILTER NOT EXISTS { ?n3 cao:CAO_0000132 ?d3 ; cao:CAO_0000131 ?nr3 . FILTER(?nr3 <= "%ASOF%"^^xsd:date) } } }
+  { SELECT (COUNT(DISTINCT ?r4) AS ?undetermined) WHERE {
+      ?d4 a cao:CAO_0000041 ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000119 ?r4 ; cao:CAO_0000123 cao:CAO_0000222 ;
+          cao:CAO_0000129 ?s4 ; cao:CAO_0000130 ?e4 ; cao:CAO_0000131 ?x4 .
+      FILTER(?x4 <= "%ASOF%"^^xsd:date && ?s4 <= "%PEND%"^^xsd:date && ?e4 >= "%PSTART%"^^xsd:date)
+      FILTER NOT EXISTS { ?n4 cao:CAO_0000132 ?d4 ; cao:CAO_0000131 ?nr4 . FILTER(?nr4 <= "%ASOF%"^^xsd:date) } } }
+}

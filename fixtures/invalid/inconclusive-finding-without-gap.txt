@@ -1,0 +1,3 @@
+# Invalid case: inconclusive-finding-without-gap
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: An inconclusive finding must identify the missing or insufficient evidence.
+REMOVE <https://leger.ca/cao/fixture/FB_Q1_2> cao:CAO_0000154 <https://leger.ca/cao/fixture/GapB_Pop>

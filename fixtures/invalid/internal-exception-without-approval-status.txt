@@ -1,0 +1,3 @@
+# Invalid case: internal-exception-without-approval-status
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: An exception that requires approval must record its approval status.
+REMOVE <https://leger.ca/cao/fixture/ExA_Acct07> cao:CAO_0000197 cao:CAO_0000272

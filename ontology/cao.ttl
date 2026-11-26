@@ -1,0 +1,2929 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix cao: <https://leger.ca/cao/> .
+<https://leger.ca/cao/> a owl:Ontology ;
+    owl:versionIRI <https://leger.ca/cao/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl> ;
+    dcterms:title "Compliance Assurance Ontology (CAO)"@en, "Ontologie d'assurance de la conformité (CAO)"@fr ;
+    dcterms:description "OWL 2 ontology for assessing compliance: sources and binding basis, assessable requirements, applicability and compliance decisions with their dates, accountability, control coverage, crosswalks, evidence, assessments, exceptions and remediation. Draft: every term is proposed."@en,
+        "Ontologie OWL 2 pour évaluer la conformité : sources et fondement d'application, exigences évaluables, décisions d'applicabilité et de conformité avec leurs dates, responsabilités, couverture par les contrôles, correspondances, preuves, évaluations, exceptions et mesures correctives. Version préliminaire : tous les termes sont proposés."@fr ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    dcterms:creator "Léger, Marc-André" ;
+    dcterms:created "2026-11-26"^^xsd:date ;
+    cao:governanceStatus "proposed" .
+# ---- annotation properties
+cao:governanceStatus a owl:AnnotationProperty .
+cao:confidence a owl:AnnotationProperty .
+cao:termProposedBy a owl:AnnotationProperty .
+cao:introducedIn a owl:AnnotationProperty .
+cao:requirementRef a owl:AnnotationProperty .
+cao:oscalAlignment a owl:AnnotationProperty .
+cao:alignmentNote a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:closeMatch a owl:AnnotationProperty .
+skos:broadMatch a owl:AnnotationProperty .
+skos:relatedMatch a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+
+# ---- classes
+cao:CAO_0000001 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "instrument"@en, "instrument normatif"@fr ;
+    skos:definition "Authoritative or binding document that creates, states or adopts requirements: legislation, regulation, contract, standard, internal policy, certification criteria or guidance."@en, "Document faisant autorité ou contraignant qui crée, énonce ou adopte des exigences : loi, règlement, contrat, norme, politique interne, critères de certification ou guide."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" ;
+    skos:broadMatch prov:Entity ;
+    cao:alignmentNote "PROV-O Entity: Everything recorded in CAO is a PROV entity; the match says nothing more." .
+cao:CAO_0000002 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000001 ;
+    rdfs:label "legislation"@en, "loi"@fr ;
+    skos:definition "Instrument enacted by a legislature."@en, "Instrument adopté par un organe législatif."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000003 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000001 ;
+    rdfs:label "regulation"@en, "règlement"@fr ;
+    skos:definition "Instrument made under a statute by a competent authority."@en, "Instrument pris en vertu d'une loi par une autorité compétente."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000004 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000001 ;
+    rdfs:label "contract"@en, "contrat"@fr ;
+    skos:definition "Instrument that binds its contracting parties by agreement, including its schedules and amendments."@en, "Instrument liant les parties contractantes par accord, y compris ses annexes et modifications."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000005 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000001 ;
+    rdfs:label "standard"@en, "norme"@fr ;
+    skos:definition "Instrument published by a standards body or industry group and binding only when adopted by law, contract or policy."@en, "Instrument publié par un organisme de normalisation ou un regroupement sectoriel, contraignant seulement lorsqu'il est adopté par la loi, un contrat ou une politique."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000006 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000001 ;
+    rdfs:label "internal policy"@en, "politique interne"@fr ;
+    skos:definition "Instrument adopted by an organisation to bind itself and its personnel."@en, "Instrument adopté par une organisation pour s'obliger elle-même et son personnel."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000007 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000001 ;
+    rdfs:label "certification criteria"@en, "critères de certification"@fr ;
+    skos:definition "Instrument whose satisfaction a certifying body assesses to grant or keep a certification."@en, "Instrument dont un organisme de certification évalue le respect pour accorder ou maintenir une certification."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000008 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000001 ;
+    rdfs:label "guidance"@en, "document d'orientation"@fr ;
+    skos:definition "Instrument that explains or recommends how to meet requirements and is not binding by itself."@en, "Instrument qui explique ou recommande la manière de respecter des exigences et qui n'est pas contraignant en soi."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000009 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "instrument version"@en, "version d'un instrument"@fr ;
+    skos:definition "Specific version of an instrument, in one language, with its own effective period."@en, "Version précise d'un instrument, dans une langue donnée, avec sa propre période d'effet."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01", "CO-05" ;
+    skos:broadMatch prov:Entity ;
+    cao:alignmentNote "PROV-O Entity: A new version is a revision (see supersedesVersion)." .
+cao:CAO_0000010 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "provision"@en, "disposition"@fr ;
+    skos:definition "Identifiable part of one instrument version, such as a clause, section or control statement, that can be cited exactly."@en, "Partie identifiable d'une version d'un instrument, comme une clause, un article ou un énoncé de mesure, qui peut être citée avec précision."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000011 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "interpretation"@en, "interprétation"@fr ;
+    skos:definition "The organisation's reading of a provision, kept next to the source wording it interprets."@en, "Lecture qu'une organisation fait d'une disposition, conservée avec le texte source qu'elle interprète."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000012 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "binding basis"@en, "fondement d'application"@fr ;
+    skos:definition "Record of why an instrument binds an entity, for a period: statute, contractual incorporation, policy adoption or voluntary adoption."@en, "Enregistrement du motif pour lequel un instrument lie une entité, pour une période : loi, incorporation contractuelle, adoption par politique ou adoption volontaire."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000013 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "binding basis type"@en, "type de fondement d'application"@fr ;
+    skos:definition "Value set of the kinds of binding basis."@en, "Ensemble de valeurs des types de fondement d'application."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000013 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000216 cao:CAO_0000217 cao:CAO_0000218 cao:CAO_0000219 ) ] .
+cao:CAO_0000014 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000004 ;
+    rdfs:label "jurisdiction"@en, "juridiction"@fr ;
+    skos:definition "Territory or legal order within which an instrument has authority."@en, "Territoire ou ordre juridique dans lequel un instrument fait autorité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000015 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000004 ;
+    rdfs:label "agent"@en, "agent"@fr ;
+    skos:definition "Person or organisation able to hold duties, take decisions or provide evidence."@en, "Personne ou organisation capable de détenir des obligations, de prendre des décisions ou de fournir des preuves."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" ;
+    skos:closeMatch prov:Agent ;
+    cao:alignmentNote "PROV-O Agent: PROV agents also include software agents; CAO Agent covers persons and organisations only." .
+cao:CAO_0000016 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000015 ;
+    rdfs:label "organization"@en, "organisation"@fr ;
+    skos:definition "Agent that is a legal entity or an organised group."@en, "Agent qui est une entité juridique ou un groupe organisé."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" ;
+    skos:closeMatch prov:Organization .
+cao:CAO_0000017 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000015 ;
+    rdfs:label "person"@en, "personne"@fr ;
+    skos:definition "Agent that is a human being."@en, "Agent qui est un être humain."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" ;
+    skos:closeMatch prov:Person .
+cao:CAO_0000018 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "requirement"@en, "exigence"@fr ;
+    skos:definition "Assessable duty derived from a provision in a specific instrument version, with a duty holder, action, object, expected outcome and, where relevant, recipient. One provision can yield several requirements."@en, "Obligation évaluable tirée d'une disposition d'une version précise d'un instrument, avec un débiteur, une action, un objet, un résultat attendu et, au besoin, un destinataire. Une disposition peut donner plusieurs exigences."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02", "CO-03" ;
+    cao:oscalAlignment "catalog: control, statement part. CAO to OSCAL. OSCAL has no deontic type, duty holder or applicability. Not verified against the current OSCAL schema release." .
+cao:CAO_0000019 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000018 ;
+    rdfs:label "obligation"@en, "obligation"@fr ;
+    skos:definition "Requirement that something must be done."@en, "Exigence selon laquelle quelque chose doit être fait."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000020 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000018 ;
+    rdfs:label "prohibition"@en, "interdiction"@fr ;
+    skos:definition "Requirement that something must not be done."@en, "Exigence selon laquelle quelque chose ne doit pas être fait."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000021 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000018 ;
+    rdfs:label "permission"@en, "permission"@fr ;
+    skos:definition "Requirement that something may be done, possibly under conditions."@en, "Exigence selon laquelle quelque chose peut être fait, éventuellement sous conditions."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000022 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000018 ;
+    rdfs:label "recommendation"@en, "recommandation"@fr ;
+    skos:definition "Requirement that something should be done, without being mandatory."@en, "Exigence selon laquelle quelque chose devrait être fait, sans être obligatoire."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000023 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "assessment criterion"@en, "critère d'évaluation"@fr ;
+    skos:definition "Independently testable condition drawn from a requirement, used to judge whether it was met."@en, "Condition vérifiable de façon indépendante, tirée d'une exigence, qui sert à juger si elle a été respectée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02", "CO-10" ;
+    cao:oscalAlignment "catalog: assessment objective part. CAO to OSCAL. Close when the criterion is an OSCAL objective. Not verified against the current OSCAL schema release." .
+cao:CAO_0000024 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "requirement condition"@en, "condition de l'exigence"@fr ;
+    skos:definition "Condition stated in the wording under which a requirement applies."@en, "Condition énoncée dans le texte selon laquelle une exigence s'applique."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000025 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "requirement carve-out"@en, "exclusion prévue par l'exigence"@fr ;
+    skos:definition "Exception stated in the wording of a requirement, as distinct from an exception granted later."@en, "Exception énoncée dans le texte d'une exigence, à distinguer d'une exception accordée par la suite."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000026 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "fact"@en, "fait"@fr ;
+    skos:definition "Statement about the world that bears on applicability, with the period in which it was true kept apart from the date it became known."@en, "Énoncé sur la réalité qui influe sur l'applicabilité, dont la période de validité est distincte de la date à laquelle il est devenu connu."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-05" .
+cao:CAO_0000027 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000026 ;
+    rdfs:label "jurisdiction fact"@en, "fait de juridiction"@fr ;
+    skos:definition "Fact about the place where an entity operates or is established."@en, "Fait relatif au lieu où une entité exerce ses activités ou est établie."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000028 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000026 ;
+    rdfs:label "activity fact"@en, "fait d'activité"@fr ;
+    skos:definition "Fact about an activity an entity carries out."@en, "Fait relatif à une activité exercée par une entité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000029 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000026 ;
+    rdfs:label "data fact"@en, "fait de données"@fr ;
+    skos:definition "Fact about the kind or volume of data handled."@en, "Fait relatif au type ou au volume de données traitées."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000030 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000026 ;
+    rdfs:label "contract fact"@en, "fait contractuel"@fr ;
+    skos:definition "Fact about a contract and its parties."@en, "Fait relatif à un contrat et à ses parties."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000031 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000026 ;
+    rdfs:label "service fact"@en, "fait de service"@fr ;
+    skos:definition "Fact about a service provided or received."@en, "Fait relatif à un service fourni ou reçu."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000032 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000026 ;
+    rdfs:label "event fact"@en, "fait d'événement"@fr ;
+    skos:definition "Fact that a triggering event occurred."@en, "Fait indiquant qu'un événement déclencheur s'est produit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-05" .
+cao:CAO_0000033 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "scope"@en, "périmètre"@fr ;
+    skos:definition "Declared set of entities, systems, activities and population within which a decision or assessment is made, for example one customer contract."@en, "Ensemble déclaré d'entités, de systèmes, d'activités et de population à l'intérieur duquel une décision ou une évaluation est faite, par exemple un contrat client."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-09" .
+cao:CAO_0000034 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "population definition"@en, "définition de la population"@fr ;
+    skos:definition "Definition of the set of items that a requirement covers within a scope, with the members known at the time."@en, "Définition de l'ensemble des éléments visés par une exigence dans un périmètre, avec les membres connus à ce moment."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000035 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000040 ;
+    rdfs:label "system"@en, "système"@fr ;
+    skos:definition "Information system or hosted environment that can be the subject of a requirement or assessment."@en, "Système d'information ou environnement hébergé pouvant faire l'objet d'une exigence ou d'une évaluation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000036 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:label "activity"@en, "activité"@fr ;
+    skos:definition "Business or technical activity that an entity carries out and that can trigger or be subject to requirements."@en, "Activité d'affaires ou technique exercée par une entité, pouvant déclencher des exigences ou y être soumise."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000037 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    rdfs:label "triggering event"@en, "événement déclencheur"@fr ;
+    skos:definition "Occurrence that starts a duty or a deadline."@en, "Événement qui fait naître une obligation ou fait courir un délai."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000038 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "deadline"@en, "échéance"@fr ;
+    skos:definition "Date by which a duty must be met, with the rule that fixes it and, where relevant, the event that started it."@en, "Date à laquelle une obligation doit être respectée, avec la règle qui la fixe et, au besoin, l'événement qui l'a déclenchée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000039 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "recurrence"@en, "périodicité"@fr ;
+    skos:definition "Value set of recurrence patterns of a duty."@en, "Ensemble de valeurs des périodicités d'une obligation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000039 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000233 cao:CAO_0000234 cao:CAO_0000235 cao:CAO_0000236 cao:CAO_0000237 ) ] .
+cao:CAO_0000040 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "decision record"@en, "enregistrement de décision"@fr ;
+    skos:definition "Identifiable record of a decision linked to a requirement, interpretation, subject, scope, period, recording date and responsible party."@en, "Enregistrement identifiable d'une décision liée à une exigence, une interprétation, un sujet, un périmètre, une période, une date d'enregistrement et une personne responsable."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-10" ;
+    skos:broadMatch prov:Entity ;
+    cao:alignmentNote "PROV-O Entity: The decision as a record. The act of deciding would be a PROV activity, which CAO does not model." .
+cao:CAO_0000041 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000040 ;
+    rdfs:label "applicability decision"@en, "décision d'applicabilité"@fr ;
+    skos:definition "Decision on whether a requirement governs a subject in the stated circumstances: applicable, not applicable or undetermined."@en, "Décision sur la question de savoir si une exigence régit un sujet dans les circonstances indiquées : applicable, non applicable ou indéterminée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" ;
+    cao:oscalAlignment "none. OSCAL has no applicability decision. Not verified against the current OSCAL schema release." .
+cao:CAO_0000042 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000040 ;
+    rdfs:label "compliance determination"@en, "détermination de conformité"@fr ;
+    skos:definition "Conclusion, justified by evidence, on whether a requirement was satisfied, breached or inconclusive for a scope and period."@en, "Conclusion, justifiée par des preuves, sur le respect d'une exigence : respectée, enfreinte ou non concluante pour un périmètre et une période."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" ;
+    cao:oscalAlignment "none. OSCAL has findings but no overall determination record. Not verified against the current OSCAL schema release." .
+cao:CAO_0000043 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "applicability outcome"@en, "résultat d'applicabilité"@fr ;
+    skos:definition "Value set of applicability outcomes."@en, "Ensemble de valeurs des résultats d'applicabilité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000043 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000220 cao:CAO_0000221 cao:CAO_0000222 ) ] .
+cao:CAO_0000044 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "determination outcome"@en, "résultat de détermination"@fr ;
+    skos:definition "Value set of compliance determination outcomes."@en, "Ensemble de valeurs des résultats de détermination de conformité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000044 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000223 cao:CAO_0000224 cao:CAO_0000225 ) ] .
+cao:CAO_0000045 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "coverage level"@en, "niveau de couverture"@fr ;
+    skos:definition "Value set of control coverage levels. Coverage describes design, not operation."@en, "Ensemble de valeurs des niveaux de couverture par les mesures de sécurité. La couverture décrit la conception, non le fonctionnement."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000045 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000226 cao:CAO_0000227 cao:CAO_0000228 cao:CAO_0000229 ) ] .
+cao:CAO_0000046 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "workflow state"@en, "état d'avancement"@fr ;
+    skos:definition "Value set of assessment workflow states."@en, "Ensemble de valeurs des états d'avancement d'une évaluation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000046 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000230 cao:CAO_0000231 cao:CAO_0000232 ) ] .
+cao:CAO_0000047 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000023 ;
+    rdfs:label "accountability role"@en, "rôle de responsabilité"@fr ;
+    skos:definition "Role an agent holds within the scope of a requirement or control for a period, for example duty holder or assessor."@en, "Rôle qu'un agent occupe dans le périmètre d'une exigence ou d'une mesure pour une période, par exemple débiteur ou évaluateur."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000048 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "role type"@en, "type de rôle"@fr ;
+    skos:definition "Value set of the accountability roles used in assignment records."@en, "Ensemble de valeurs des rôles de responsabilité utilisés dans les enregistrements d'attribution."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000048 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000238 cao:CAO_0000239 cao:CAO_0000240 cao:CAO_0000241 cao:CAO_0000242 cao:CAO_0000243 cao:CAO_0000244 cao:CAO_0000245 ) ] .
+cao:CAO_0000049 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "accountability assignment"@en, "attribution de responsabilité"@fr ;
+    skos:definition "Record that an agent holds a role for a requirement or scope during a period, including delegation, shared responsibility and third-party involvement."@en, "Enregistrement indiquant qu'un agent occupe un rôle pour une exigence ou un périmètre durant une période, y compris délégation, responsabilité partagée et intervention d'un tiers."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000050 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "control objective"@en, "objectif de contrôle"@fr ;
+    skos:definition "Statement of what a control must achieve."@en, "Énoncé de ce qu'une mesure de contrôle doit accomplir."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" ;
+    cao:oscalAlignment "catalog: control. CAO to OSCAL. Not verified against the current OSCAL schema release." .
+cao:CAO_0000051 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "control implementation"@en, "mise en œuvre d'un contrôle"@fr ;
+    skos:definition "Record of a control as deployed in a given environment, with its owner and scope. One implementation can serve several scopes."@en, "Enregistrement d'un contrôle tel que déployé dans un environnement donné, avec son responsable et son périmètre. Une mise en œuvre peut servir plusieurs périmètres."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" ;
+    cao:oscalAlignment "system security plan: implemented-requirement. CAO to OSCAL. OSCAL implementation is per component; CAO adds scope. Not verified against the current OSCAL schema release." .
+cao:CAO_0000052 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "control coverage"@en, "couverture par les contrôles"@fr ;
+    skos:definition "Record of how far a control objective or implementation addresses one criterion, with any remaining gap and compensating control."@en, "Enregistrement de la mesure dans laquelle un objectif ou une mise en œuvre de contrôle répond à un critère, avec l'écart restant et le contrôle compensatoire."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" ;
+    cao:oscalAlignment "system security plan: implemented-requirement statements; by-component. Partial. OSCAL has no coverage level. Not verified against the current OSCAL schema release." .
+cao:CAO_0000053 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "gap"@en, "écart"@fr ;
+    skos:definition "Difference between what is required and what is covered or evidenced."@en, "Différence entre ce qui est exigé et ce qui est couvert ou démontré."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07", "CO-10" .
+cao:CAO_0000054 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000053 ;
+    rdfs:label "coverage gap"@en, "écart de couverture"@fr ;
+    skos:definition "Gap in how a requirement is addressed by controls."@en, "Écart dans la manière dont une exigence est prise en charge par les contrôles."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000055 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000053 ;
+    rdfs:label "evidence gap"@en, "écart de preuve"@fr ;
+    skos:definition "Missing or insufficient evidence needed to reach a conclusion."@en, "Preuve manquante ou insuffisante pour parvenir à une conclusion."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000056 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "mapping"@en, "correspondance"@fr ;
+    skos:definition "Directed correspondence between an element of one instrument version and an element of another, with relationship, rationale, reviewer and differences."@en, "Correspondance orientée entre un élément d'une version d'un instrument et un élément d'une autre, avec relation, justification, réviseur et différences."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" ;
+    cao:oscalAlignment "OSCAL mapping model. Partial. Direction and relationship types are similar; CAO adds reviewer and differences. Check against the current schema. Not verified against the current OSCAL schema release." .
+cao:CAO_0000057 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "mapping relation"@en, "relation de correspondance"@fr ;
+    skos:definition "Value set of coverage relationships between mapped elements."@en, "Ensemble de valeurs des relations de couverture entre éléments mis en correspondance."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000057 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000246 cao:CAO_0000247 cao:CAO_0000248 cao:CAO_0000249 cao:CAO_0000250 ) ] .
+cao:CAO_0000058 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "mapping direction"@en, "sens de la correspondance"@fr ;
+    skos:definition "Value set of mapping directions."@en, "Ensemble de valeurs des sens de correspondance."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000058 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000251 cao:CAO_0000252 ) ] .
+cao:CAO_0000059 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "mapping difference"@en, "différence de correspondance"@fr ;
+    skos:definition "Recorded difference between mapped elements along one dimension."@en, "Différence consignée entre des éléments mis en correspondance selon une dimension."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000060 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "difference dimension"@en, "dimension de différence"@fr ;
+    skos:definition "Value set of dimensions along which mapped elements can differ."@en, "Ensemble de valeurs des dimensions selon lesquelles des éléments mis en correspondance peuvent différer."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000060 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000253 cao:CAO_0000254 cao:CAO_0000255 cao:CAO_0000256 cao:CAO_0000257 ) ] .
+cao:CAO_0000061 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "evidence"@en, "preuve"@fr ;
+    skos:definition "Record of material with its origin, collection method and time, period covered, entity or system, population or sample, and access restrictions. May point to sensitive material by controlled reference instead of holding it."@en, "Enregistrement d'éléments probants avec leur origine, leur méthode et leur date de collecte, la période visée, l'entité ou le système, la population ou l'échantillon, et les restrictions d'accès. Peut renvoyer à du matériel sensible par référence contrôlée au lieu de le contenir."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09", <https://www.w3.org/TR/prov-o/>, <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" ;
+    skos:broadMatch prov:Entity ;
+    cao:oscalAlignment "assessment results: observation relevant-evidence; back-matter resource. Partial. OSCAL references evidence, it has no access restriction. Not verified against the current OSCAL schema release." .
+cao:CAO_0000062 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "evidence use"@en, "utilisation d'une preuve"@fr ;
+    skos:definition "Record that an assessment used an item of evidence for one criterion, saying whether it supports or contradicts and why."@en, "Enregistrement indiquant qu'une évaluation a utilisé une preuve pour un critère, précisant si elle l'appuie ou le contredit et pourquoi."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09", "CO-10" ;
+    cao:oscalAlignment "assessment results: finding related-observations. Partial. Not verified against the current OSCAL schema release." .
+cao:CAO_0000063 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "evidence relation"@en, "relation de preuve"@fr ;
+    skos:definition "Value set of how evidence bears on a criterion."@en, "Ensemble de valeurs de la manière dont une preuve se rapporte à un critère."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000063 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000258 cao:CAO_0000259 cao:CAO_0000260 ) ] .
+cao:CAO_0000064 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "collection method"@en, "méthode de collecte"@fr ;
+    skos:definition "Value set of evidence collection methods."@en, "Ensemble de valeurs des méthodes de collecte de preuves."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000064 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000261 cao:CAO_0000262 cao:CAO_0000263 cao:CAO_0000264 ) ] .
+cao:CAO_0000065 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "population basis"@en, "base de population"@fr ;
+    skos:definition "Value set stating whether evidence covers the full population, a sample or an unknown share."@en, "Ensemble de valeurs indiquant si une preuve couvre toute la population, un échantillon ou une part inconnue."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000065 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000265 cao:CAO_0000266 cao:CAO_0000267 ) ] .
+cao:CAO_0000066 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "access restriction"@en, "restriction d'accès"@fr ;
+    skos:definition "Value set of access restrictions on evidence."@en, "Ensemble de valeurs des restrictions d'accès aux preuves."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000066 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000268 cao:CAO_0000269 cao:CAO_0000270 ) ] .
+cao:CAO_0000067 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "assessment"@en, "évaluation"@fr ;
+    skos:definition "Record of assessment work against criteria, with procedure, assessor, scope, period, observations, findings and workflow state. A completed assessment can still be inconclusive."@en, "Enregistrement des travaux d'évaluation selon des critères, avec procédure, évaluateur, périmètre, période, observations, constats et état d'avancement. Une évaluation terminée peut rester non concluante."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://www.w3.org/TR/prov-o/>, <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" ;
+    skos:relatedMatch prov:Activity ;
+    cao:alignmentNote "PROV-O Activity: CAO keeps the record of the assessment work, not the activity itself." ;
+    cao:oscalAlignment "assessment results: result. CAO to OSCAL. A CAO assessment may carry one result per scope and period. Not verified against the current OSCAL schema release." .
+cao:CAO_0000068 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "assessment procedure"@en, "procédure d'évaluation"@fr ;
+    skos:definition "Described method used to assess a criterion."@en, "Méthode décrite servant à évaluer un critère."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" ;
+    cao:oscalAlignment "assessment plan: task, assessment-activity. CAO to OSCAL. Not verified against the current OSCAL schema release." .
+cao:CAO_0000069 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "observation"@en, "observation"@fr ;
+    skos:definition "What an assessor saw, read or measured, before judging it."@en, "Ce qu'un évaluateur a vu, lu ou mesuré, avant de le juger."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" ;
+    cao:oscalAlignment "assessment results: observation. Close. OSCAL observation methods map to collection method. Not verified against the current OSCAL schema release." .
+cao:CAO_0000070 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "finding"@en, "constat"@fr ;
+    skos:definition "Judgement on one criterion for a scope and period, with rationale and the evidence used."@en, "Jugement sur un critère pour un périmètre et une période, avec justification et preuves utilisées."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" ;
+    cao:oscalAlignment "assessment results: finding. Close. OSCAL finding targets a control or objective and links observations and risks. Not verified against the current OSCAL schema release." .
+cao:CAO_0000071 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "issued report"@en, "rapport émis"@fr ;
+    skos:definition "Report issued on a date with an information cut-off, listing the decisions it reports so that it can be reproduced later."@en, "Rapport émis à une date, avec une date limite d'information, qui énumère les décisions qu'il rapporte afin de pouvoir être reproduit plus tard."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://www.w3.org/TR/prov-o/>, <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05", "CO-10" ;
+    skos:broadMatch prov:Entity ;
+    cao:oscalAlignment "assessment results: document. CAO to OSCAL. Reproducibility needs CAO's information cut-off. Not verified against the current OSCAL schema release." .
+cao:CAO_0000072 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "compliance exception"@en, "exception à la conformité"@fr ;
+    skos:definition "Recorded departure from a requirement, with authority, conditions, scope, effective period and approval."@en, "Dérogation consignée à une exigence, avec autorité, conditions, périmètre, période d'effet et approbation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000073 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000072 ;
+    rdfs:label "authorized exemption"@en, "dispense autorisée"@fr ;
+    skos:definition "Exception that the issuer of an instrument or its competent authority allows."@en, "Exception que l'émetteur d'un instrument ou son autorité compétente permet."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000074 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000072 ;
+    rdfs:label "contractual waiver"@en, "renonciation contractuelle"@fr ;
+    skos:definition "Exception agreed by the party that holds the right under a contract."@en, "Exception convenue par la partie qui détient le droit en vertu d'un contrat."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000075 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000072 ;
+    rdfs:label "internal exception"@en, "exception interne"@fr ;
+    skos:definition "Exception granted inside an organisation, valid only within the limits of the authority of the person who granted it."@en, "Exception accordée à l'intérieur d'une organisation, valide seulement dans les limites de l'autorité de la personne qui l'a accordée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000076 a owl:Class ;
+    rdfs:subClassOf cao:CAO_0000072 ;
+    rdfs:label "risk acceptance"@en, "acceptation du risque"@fr ;
+    skos:definition "Decision by an accountable person to accept the residual risk of a known departure, without changing the departure itself."@en, "Décision d'une personne responsable d'accepter le risque résiduel d'un écart connu, sans modifier l'écart lui-même."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" ;
+    cao:oscalAlignment "assessment results or POA&M: risk with a status. Partial. OSCAL expresses acceptance as a risk status. Not verified against the current OSCAL schema release." .
+cao:CAO_0000077 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "approval status"@en, "statut d'approbation"@fr ;
+    skos:definition "Value set of approval states of an exception."@en, "Ensemble de valeurs des états d'approbation d'une exception."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000077 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000271 cao:CAO_0000272 cao:CAO_0000273 ) ] .
+cao:CAO_0000078 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "corrective action"@en, "action corrective"@fr ;
+    skos:definition "Planned work to correct a finding, with owner, deadline, completion and verification. Closing it does not erase the finding."@en, "Travaux prévus pour corriger un constat, avec responsable, échéance, achèvement et vérification. Sa fermeture n'efface pas le constat."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11", <https://pages.nist.gov/OSCAL/documentation/schema/assessment-results-layer/assessment-results/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" ;
+    cao:oscalAlignment "plan of action and milestones: poam-item; risk response. Partial. Not verified against the current OSCAL schema release." .
+cao:CAO_0000079 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    rdfs:label "action status"@en, "statut de l'action"@fr ;
+    skos:definition "Value set of corrective action states."@en, "Ensemble de valeurs des états d'une action corrective."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000079 owl:equivalentClass [ a owl:Class ; owl:oneOf ( cao:CAO_0000274 cao:CAO_0000275 cao:CAO_0000276 ) ] .
+
+# ---- properties
+cao:CAO_0000080 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000009 ;
+    rdfs:range cao:CAO_0000001 ;
+    rdfs:label "version of"@en, "version de"@fr ;
+    skos:definition "Links an instrument version to the instrument it expresses."@en, "Relie une version d'instrument à l'instrument qu'elle exprime."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000081 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000001 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "issued by"@en, "émis par"@fr ;
+    skos:definition "Links an instrument to its issuer."@en, "Relie un instrument à son émetteur."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000082 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000001 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "has contracting party"@en, "a pour partie contractante"@fr ;
+    skos:definition "Links a contract to a party that it binds."@en, "Relie un contrat à une partie qu'il lie."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000083 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000001 ;
+    rdfs:range cao:CAO_0000014 ;
+    rdfs:label "has jurisdiction"@en, "a pour juridiction"@fr ;
+    skos:definition "Links an instrument to the jurisdiction in which it has authority."@en, "Relie un instrument à la juridiction dans laquelle il fait autorité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000084 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000009 ;
+    rdfs:range cao:CAO_0000009 ;
+    rdfs:label "incorporates version"@en, "incorpore la version"@fr ;
+    skos:definition "Links an instrument version to another version that it incorporates by reference."@en, "Relie une version d'instrument à une autre version qu'elle incorpore par renvoi."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000085 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000012 ;
+    rdfs:range cao:CAO_0000009 ;
+    rdfs:label "binds instrument version"@en, "applique la version"@fr ;
+    skos:definition "Links a binding basis to the instrument version that binds the entity."@en, "Relie un fondement d'application à la version d'instrument qui lie l'entité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000086 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000012 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "binds entity"@en, "lie l'entité"@fr ;
+    skos:definition "Links a binding basis to the entity that is bound."@en, "Relie un fondement d'application à l'entité liée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000087 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000012 ;
+    rdfs:range cao:CAO_0000013 ;
+    rdfs:label "has basis type"@en, "a pour type de fondement"@fr ;
+    skos:definition "Links a binding basis to its type."@en, "Relie un fondement d'application à son type."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000088 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000010 ;
+    rdfs:range cao:CAO_0000009 ;
+    rdfs:label "in version"@en, "dans la version"@fr ;
+    skos:definition "Links a provision to the one instrument version it belongs to."@en, "Relie une disposition à l'unique version d'instrument dont elle fait partie."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000089 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000010 ;
+    rdfs:range xsd:string ;
+    rdfs:label "authoritative reference"@en, "référence officielle"@fr ;
+    skos:definition "Citation of the provision in the authoritative source."@en, "Citation de la disposition dans la source officielle."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000090 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000010 ;
+    rdfs:range rdf:PlainLiteral ;
+    rdfs:label "source wording"@en, "texte source"@fr ;
+    skos:definition "Wording of the provision as published, in a given language."@en, "Texte de la disposition tel que publié, dans une langue donnée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000091 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000011 ;
+    rdfs:range cao:CAO_0000010 ;
+    rdfs:label "interprets provision"@en, "interprète la disposition"@fr ;
+    skos:definition "Links an interpretation to the provision it reads."@en, "Relie une interprétation à la disposition qu'elle lit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" ;
+    skos:relatedMatch prov:wasDerivedFrom ;
+    cao:alignmentNote "PROV-O wasDerivedFrom: An interpretation is derived from a provision but also adds judgement." .
+cao:CAO_0000092 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000011 ;
+    rdfs:range rdf:PlainLiteral ;
+    rdfs:label "interpretation text"@en, "texte de l'interprétation"@fr ;
+    skos:definition "The organisation's reading of the provision."@en, "Lecture de la disposition par l'organisation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000093 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000009 ;
+    rdfs:range cao:CAO_0000009 ;
+    rdfs:label "supersedes version"@en, "remplace la version"@fr ;
+    skos:definition "Links an instrument version to the earlier version it replaces. The earlier version is kept."@en, "Relie une version d'instrument à la version antérieure qu'elle remplace. La version antérieure est conservée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" ;
+    skos:closeMatch prov:wasRevisionOf ;
+    cao:alignmentNote "PROV-O wasRevisionOf: Same direction: newer to older." .
+cao:CAO_0000094 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000009 ;
+    rdfs:range cao:CAO_0000009 ;
+    rdfs:label "amends version"@en, "modifie la version"@fr ;
+    skos:definition "Links an amending version to the version it amends."@en, "Relie une version modificatrice à la version qu'elle modifie."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000095 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000010 ;
+    rdfs:label "derived from provision"@en, "tirée de la disposition"@fr ;
+    skos:definition "Links a requirement to the provision it comes from."@en, "Relie une exigence à la disposition dont elle provient."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" ;
+    skos:broadMatch prov:wasDerivedFrom ;
+    cao:alignmentNote "PROV-O wasDerivedFrom: CAO states which kind of source." .
+cao:CAO_0000096 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000011 ;
+    rdfs:label "has interpretation"@en, "a pour interprétation"@fr ;
+    skos:definition "Links a requirement to the interpretation on which it rests."@en, "Relie une exigence à l'interprétation sur laquelle elle repose."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000097 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000023 ;
+    rdfs:label "has criterion"@en, "a pour critère"@fr ;
+    skos:definition "Links a requirement to one of its independently assessed criteria."@en, "Relie une exigence à l'un de ses critères évalués indépendamment."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-02" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-02" .
+cao:CAO_0000098 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000018 ;
+    rdfs:label "supersedes requirement"@en, "remplace l'exigence"@fr ;
+    skos:definition "Links a requirement to the earlier requirement version it replaces."@en, "Relie une exigence à la version antérieure d'exigence qu'elle remplace."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000099 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "has duty holder"@en, "a pour débiteur"@fr ;
+    skos:definition "Links a requirement to the agent that owes the duty."@en, "Relie une exigence à l'agent qui doit s'en acquitter."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000100 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "has recipient"@en, "a pour bénéficiaire"@fr ;
+    skos:definition "Links a requirement to the agent to whom the duty is owed or to whom its outcome is delivered."@en, "Relie une exigence à l'agent envers qui l'obligation est due ou à qui son résultat est livré."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000101 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000024 ;
+    rdfs:label "has condition"@en, "a pour condition"@fr ;
+    skos:definition "Links a requirement to a condition stated in its wording."@en, "Relie une exigence à une condition énoncée dans son texte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000102 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000025 ;
+    rdfs:label "has carve-out"@en, "a pour exclusion"@fr ;
+    skos:definition "Links a requirement to an exception stated in its wording."@en, "Relie une exigence à une exception énoncée dans son texte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000103 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range xsd:string ;
+    rdfs:label "action"@en, "action"@fr ;
+    skos:definition "What the duty holder must, must not, may or should do."@en, "Ce que le débiteur doit, ne doit pas, peut ou devrait faire."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000104 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range xsd:string ;
+    rdfs:label "object"@en, "objet"@fr ;
+    skos:definition "What the action is applied to."@en, "Ce sur quoi porte l'action."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000105 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range xsd:string ;
+    rdfs:label "expected outcome"@en, "résultat attendu"@fr ;
+    skos:definition "Result that satisfies the duty."@en, "Résultat qui permet de respecter l'obligation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-03" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-03" .
+cao:CAO_0000106 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000038 ;
+    rdfs:label "has deadline"@en, "a pour échéance"@fr ;
+    skos:definition "Links a requirement or an assessment to a deadline."@en, "Relie une exigence ou une évaluation à une échéance."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000107 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000039 ;
+    rdfs:label "has recurrence"@en, "a pour périodicité"@fr ;
+    skos:definition "Links a requirement to the recurrence pattern of the duty."@en, "Relie une exigence à la périodicité de l'obligation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000108 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "due on"@en, "échéant le"@fr ;
+    skos:definition "Date by which a duty or corrective action must be completed."@en, "Date à laquelle une obligation ou une action corrective doit être achevée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05", "CO-11" .
+cao:CAO_0000109 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000038 ;
+    rdfs:range xsd:string ;
+    rdfs:label "deadline rule"@en, "règle d'échéance"@fr ;
+    skos:definition "Wording of the rule that fixes the deadline."@en, "Libellé de la règle qui fixe l'échéance."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000110 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000038 ;
+    rdfs:range cao:CAO_0000037 ;
+    rdfs:label "started by event"@en, "déclenchée par l'événement"@fr ;
+    skos:definition "Links a deadline to the event that actually started it."@en, "Relie une échéance à l'événement qui l'a réellement déclenchée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000111 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000038 ;
+    rdfs:range xsd:string ;
+    rdfs:label "trigger selection basis"@en, "motif du choix du déclencheur"@fr ;
+    skos:definition "Reason for choosing that event as the start of the deadline."@en, "Motif du choix de cet événement comme point de départ de l'échéance."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000112 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000038 ;
+    rdfs:range cao:CAO_0000037 ;
+    rdfs:label "candidate trigger"@en, "déclencheur potentiel"@fr ;
+    skos:definition "Links a deadline to an event considered as its trigger, whether or not it was chosen."@en, "Relie une échéance à un événement envisagé comme déclencheur, qu'il ait été retenu ou non."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000113 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000009 ;
+    rdfs:range xsd:date ;
+    rdfs:label "published on"@en, "publié le"@fr ;
+    skos:definition "Date on which an instrument version was published or signed."@en, "Date de publication ou de signature d'une version d'instrument."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000114 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "effective from"@en, "en vigueur à compter du"@fr ;
+    skos:definition "First date on which a version, requirement, exception or assignment has effect."@en, "Première date à laquelle une version, une exigence, une exception ou une attribution produit effet."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000115 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "effective to"@en, "en vigueur jusqu'au"@fr ;
+    skos:definition "Last date on which a version, requirement, exception or assignment has effect. Absent while open-ended."@en, "Dernière date à laquelle une version, une exigence, une exception ou une attribution produit effet. Absente tant que la période est ouverte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000116 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000009 ;
+    rdfs:range xsd:date ;
+    rdfs:label "repealed on"@en, "abrogé le"@fr ;
+    skos:definition "Date on which an instrument version was repealed."@en, "Date d'abrogation d'une version d'instrument."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000117 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000009 ;
+    rdfs:range xsd:string ;
+    rdfs:label "version label"@en, "étiquette de version"@fr ;
+    skos:definition "Identifier of a version as the issuer states it."@en, "Identifiant d'une version tel que l'émetteur l'indique."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000118 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "occurred on"@en, "survenu le"@fr ;
+    skos:definition "Date on which an event or activity occurred."@en, "Date à laquelle un événement ou une activité est survenu."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000119 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000040 ;
+    rdfs:range cao:CAO_0000018 ;
+    rdfs:label "decides requirement"@en, "statue sur l'exigence"@fr ;
+    skos:definition "Links a decision to the requirement version it concerns."@en, "Relie une décision à la version d'exigence qu'elle concerne."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-10" .
+cao:CAO_0000120 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000040 ;
+    rdfs:range cao:CAO_0000011 ;
+    rdfs:label "uses interpretation"@en, "s'appuie sur l'interprétation"@fr ;
+    skos:definition "Links a decision to the interpretation it applied."@en, "Relie une décision à l'interprétation qu'elle a appliquée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000121 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000040 ;
+    rdfs:label "about subject"@en, "porte sur le sujet"@fr ;
+    skos:definition "Links a decision to the entity, activity or system it concerns."@en, "Relie une décision à l'entité, l'activité ou le système qu'elle concerne."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000122 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000033 ;
+    rdfs:label "has scope"@en, "a pour périmètre"@fr ;
+    skos:definition "Links a decision, assessment or implementation to the scope it is made in."@en, "Relie une décision, une évaluation ou une mise en œuvre au périmètre dans lequel elle s'inscrit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000123 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000041 ;
+    rdfs:range cao:CAO_0000043 ;
+    rdfs:label "has applicability outcome"@en, "a pour résultat d'applicabilité"@fr ;
+    skos:definition "States the applicability outcome of a decision."@en, "Indique le résultat d'applicabilité d'une décision."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000124 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000042 ;
+    rdfs:range cao:CAO_0000044 ;
+    rdfs:label "has determination outcome"@en, "a pour résultat de détermination"@fr ;
+    skos:definition "States the outcome of a compliance determination."@en, "Indique le résultat d'une détermination de conformité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000125 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000041 ;
+    rdfs:range cao:CAO_0000026 ;
+    rdfs:label "relying on fact"@en, "s'appuie sur le fait"@fr ;
+    skos:definition "Links an applicability decision to a fact it relied on."@en, "Relie une décision d'applicabilité à un fait sur lequel elle s'appuie."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000126 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000041 ;
+    rdfs:range xsd:string ;
+    rdfs:label "missing fact description"@en, "description du fait manquant"@fr ;
+    skos:definition "Fact that was needed but unavailable, which is why the outcome is undetermined."@en, "Fait nécessaire mais indisponible, ce qui explique que le résultat soit indéterminé."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000127 a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "rationale"@en, "justification"@fr ;
+    skos:definition "Reasoning that supports a decision, finding or mapping."@en, "Raisonnement qui appuie une décision, un constat ou une correspondance."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-08", "CO-10" .
+cao:CAO_0000128 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000040 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "decided by"@en, "décidé par"@fr ;
+    skos:definition "Links a decision to the agent who took it."@en, "Relie une décision à l'agent qui l'a prise."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000129 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "period start"@en, "début de la période"@fr ;
+    skos:definition "First day of the period to which a decision, assessment or criterion applies."@en, "Premier jour de la période visée par une décision, une évaluation ou un critère."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000130 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "period end"@en, "fin de la période"@fr ;
+    skos:definition "Last day of the period to which a decision, assessment or criterion applies."@en, "Dernier jour de la période visée par une décision, une évaluation ou un critère."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000131 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "recorded on"@en, "consigné le"@fr ;
+    skos:definition "Date on which a record became known and was recorded, distinct from the period it describes."@en, "Date à laquelle un enregistrement est devenu connu et a été consigné, distincte de la période qu'il décrit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-12", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05", "CO-12" ;
+    skos:relatedMatch prov:generatedAtTime ;
+    cao:alignmentNote "PROV-O generatedAtTime: CAO uses the date the information became known, not necessarily when the file was created." .
+cao:CAO_0000132 a owl:ObjectProperty ;
+    rdfs:label "supersedes"@en, "remplace"@fr ;
+    skos:definition "Links a record to the earlier record of the same kind that it replaces. The earlier record is kept."@en, "Relie un enregistrement à l'enregistrement antérieur de même nature qu'il remplace. L'enregistrement antérieur est conservé."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-12", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05", "CO-12" ;
+    skos:broadMatch prov:wasRevisionOf ;
+    cao:alignmentNote "PROV-O wasRevisionOf: CAO also uses it for reassessments that replace a decision; the earlier record stays valid as issued." .
+cao:CAO_0000133 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000026 ;
+    rdfs:label "fact about"@en, "fait relatif à"@fr ;
+    skos:definition "Links a fact to the entity, system or activity it describes."@en, "Relie un fait à l'entité, au système ou à l'activité qu'il décrit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000134 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000026 ;
+    rdfs:range xsd:string ;
+    rdfs:label "fact statement"@en, "énoncé du fait"@fr ;
+    skos:definition "Statement of the fact."@en, "Énoncé du fait."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000135 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000026 ;
+    rdfs:range xsd:date ;
+    rdfs:label "fact valid from"@en, "fait valide à compter du"@fr ;
+    skos:definition "First day on which the fact was true."@en, "Premier jour où le fait était vrai."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-05" .
+cao:CAO_0000136 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000026 ;
+    rdfs:range xsd:date ;
+    rdfs:label "fact valid to"@en, "fait valide jusqu'au"@fr ;
+    skos:definition "Last day on which the fact was true. Absent while still true."@en, "Dernier jour où le fait était vrai. Absent tant que le fait demeure vrai."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04", "CO-05" .
+cao:CAO_0000137 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000033 ;
+    rdfs:label "scope subject"@en, "sujet du périmètre"@fr ;
+    skos:definition "Links a scope to an entity, system or activity it includes."@en, "Relie un périmètre à une entité, un système ou une activité qu'il inclut."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000138 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000033 ;
+    rdfs:range cao:CAO_0000034 ;
+    rdfs:label "has population"@en, "a pour population"@fr ;
+    skos:definition "Links a scope to its population definition."@en, "Relie un périmètre à sa définition de population."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000139 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000034 ;
+    rdfs:label "has member"@en, "a pour membre"@fr ;
+    skos:definition "Links a population to one of its known members."@en, "Relie une population à l'un de ses membres connus."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000140 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000034 ;
+    rdfs:range xsd:integer ;
+    rdfs:label "population size"@en, "taille de la population"@fr ;
+    skos:definition "Number of members in the population as known when recorded."@en, "Nombre de membres de la population connus au moment de la consignation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000141 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000018 ;
+    rdfs:range cao:CAO_0000049 ;
+    rdfs:label "has assignment"@en, "a pour attribution"@fr ;
+    skos:definition "Links a requirement to an accountability assignment."@en, "Relie une exigence à une attribution de responsabilité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000142 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000049 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "assigned agent"@en, "agent désigné"@fr ;
+    skos:definition "Links an assignment to the agent who holds the role."@en, "Relie une attribution à l'agent qui occupe le rôle."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000143 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000049 ;
+    rdfs:range cao:CAO_0000048 ;
+    rdfs:label "has role type"@en, "a pour type de rôle"@fr ;
+    skos:definition "Links an assignment to the role held."@en, "Relie une attribution au rôle occupé."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000144 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000049 ;
+    rdfs:range cao:CAO_0000049 ;
+    rdfs:label "delegated from"@en, "délégué par"@fr ;
+    skos:definition "Links an assignment to the assignment from which it was delegated."@en, "Relie une attribution à l'attribution dont elle est déléguée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000145 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000049 ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is third party"@en, "est un tiers"@fr ;
+    skos:definition "True when the agent is outside the organisation that holds the duty."@en, "Vrai lorsque l'agent est extérieur à l'organisation qui détient l'obligation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000146 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000049 ;
+    rdfs:range xsd:string ;
+    rdfs:label "responsibility note"@en, "note de responsabilité"@fr ;
+    skos:definition "Description of what is shared or delegated."@en, "Description de ce qui est partagé ou délégué."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000147 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000051 ;
+    rdfs:range cao:CAO_0000050 ;
+    rdfs:label "implements objective"@en, "met en œuvre l'objectif"@fr ;
+    skos:definition "Links an implementation to the objective it realises."@en, "Relie une mise en œuvre à l'objectif qu'elle réalise."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000148 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "owned by"@en, "sous la responsabilité de"@fr ;
+    skos:definition "Links a control implementation or corrective action to its owner."@en, "Relie une mise en œuvre de contrôle ou une action corrective à son responsable."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06", "CO-07", "CO-11" .
+cao:CAO_0000149 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000052 ;
+    rdfs:range cao:CAO_0000023 ;
+    rdfs:label "covers criterion"@en, "couvre le critère"@fr ;
+    skos:definition "Links a coverage record to the specific criterion it covers."@en, "Relie un enregistrement de couverture au critère précis qu'il couvre."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000150 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000052 ;
+    rdfs:range cao:CAO_0000051 ;
+    rdfs:label "coverage by implementation"@en, "couverture par la mise en œuvre"@fr ;
+    skos:definition "Links a coverage record to the implementation that provides it."@en, "Relie un enregistrement de couverture à la mise en œuvre qui l'assure."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000151 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000052 ;
+    rdfs:range cao:CAO_0000050 ;
+    rdfs:label "coverage by objective"@en, "couverture par l'objectif"@fr ;
+    skos:definition "Links a coverage record to the objective that provides it."@en, "Relie un enregistrement de couverture à l'objectif qui l'assure."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000152 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000052 ;
+    rdfs:range cao:CAO_0000051 ;
+    rdfs:label "compensating implementation"@en, "mise en œuvre compensatoire"@fr ;
+    skos:definition "Links a coverage record to an implementation that compensates for a shortfall."@en, "Relie un enregistrement de couverture à une mise en œuvre qui compense une insuffisance."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000153 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000052 ;
+    rdfs:range cao:CAO_0000045 ;
+    rdfs:label "has coverage level"@en, "a pour niveau de couverture"@fr ;
+    skos:definition "States the level of coverage."@en, "Indique le niveau de couverture."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000154 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000053 ;
+    rdfs:label "has gap"@en, "comporte l'écart"@fr ;
+    skos:definition "Links a coverage record or finding to a remaining gap."@en, "Relie un enregistrement de couverture ou un constat à un écart restant."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07", "CO-10" .
+cao:CAO_0000155 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000053 ;
+    rdfs:range xsd:string ;
+    rdfs:label "gap description"@en, "description de l'écart"@fr ;
+    skos:definition "Description of what remains uncovered or unevidenced."@en, "Description de ce qui reste non couvert ou non démontré."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07", "CO-10" .
+cao:CAO_0000156 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000056 ;
+    rdfs:label "maps from"@en, "a pour origine"@fr ;
+    skos:definition "Links a mapping to the source element."@en, "Relie une correspondance à l'élément d'origine."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000157 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000056 ;
+    rdfs:label "maps to"@en, "a pour cible"@fr ;
+    skos:definition "Links a mapping to the target element."@en, "Relie une correspondance à l'élément cible."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000158 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000056 ;
+    rdfs:range cao:CAO_0000009 ;
+    rdfs:label "source version"@en, "version d'origine"@fr ;
+    skos:definition "Links a mapping to the version of the source instrument."@en, "Relie une correspondance à la version de l'instrument d'origine."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000159 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000056 ;
+    rdfs:range cao:CAO_0000009 ;
+    rdfs:label "target version"@en, "version cible"@fr ;
+    skos:definition "Links a mapping to the version of the target instrument."@en, "Relie une correspondance à la version de l'instrument cible."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000160 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000056 ;
+    rdfs:range cao:CAO_0000057 ;
+    rdfs:label "has mapping relation"@en, "a pour relation de correspondance"@fr ;
+    skos:definition "States how far the source is covered by the target."@en, "Indique dans quelle mesure l'origine est couverte par la cible."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000161 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000056 ;
+    rdfs:range cao:CAO_0000058 ;
+    rdfs:label "has mapping direction"@en, "a pour sens de correspondance"@fr ;
+    skos:definition "States the direction in which the mapping holds."@en, "Indique le sens dans lequel la correspondance est valable."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000162 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000056 ;
+    rdfs:range cao:CAO_0000059 ;
+    rdfs:label "has mapping difference"@en, "comporte la différence"@fr ;
+    skos:definition "Links a mapping to a recorded difference."@en, "Relie une correspondance à une différence consignée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000163 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000059 ;
+    rdfs:range cao:CAO_0000060 ;
+    rdfs:label "has difference dimension"@en, "a pour dimension de différence"@fr ;
+    skos:definition "States the dimension of a difference."@en, "Indique la dimension d'une différence."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000164 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000059 ;
+    rdfs:range xsd:string ;
+    rdfs:label "difference note"@en, "note sur la différence"@fr ;
+    skos:definition "Description of how the elements differ."@en, "Description de la manière dont les éléments diffèrent."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000165 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:label "evidence origin"@en, "origine de la preuve"@fr ;
+    skos:definition "Links evidence to the agent or system it came from."@en, "Relie une preuve à l'agent ou au système dont elle provient."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" ;
+    skos:broadMatch prov:wasAttributedTo ;
+    cao:alignmentNote "PROV-O wasAttributedTo: Origin can also be a system, which PROV models as an agent or an activity." .
+cao:CAO_0000166 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:label "evidence about"@en, "preuve relative à"@fr ;
+    skos:definition "Links evidence to the entity or system it describes."@en, "Relie une preuve à l'entité ou au système qu'elle décrit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000167 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range cao:CAO_0000064 ;
+    rdfs:label "has collection method"@en, "a pour méthode de collecte"@fr ;
+    skos:definition "States how evidence was collected."@en, "Indique la manière dont la preuve a été collectée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000168 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range xsd:date ;
+    rdfs:label "collected on"@en, "collectée le"@fr ;
+    skos:definition "Date on which evidence was collected."@en, "Date à laquelle la preuve a été collectée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" ;
+    skos:closeMatch prov:generatedAtTime .
+cao:CAO_0000169 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range xsd:date ;
+    rdfs:label "covered from"@en, "couvre à compter du"@fr ;
+    skos:definition "First day of the period the evidence covers."@en, "Premier jour de la période couverte par la preuve."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000170 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range xsd:date ;
+    rdfs:label "covered to"@en, "couvre jusqu'au"@fr ;
+    skos:definition "Last day of the period the evidence covers."@en, "Dernier jour de la période couverte par la preuve."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000171 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range cao:CAO_0000065 ;
+    rdfs:label "has population basis"@en, "a pour base de population"@fr ;
+    skos:definition "States whether evidence covers the full population, a sample or an unknown share."@en, "Indique si la preuve couvre toute la population, un échantillon ou une part inconnue."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000172 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range xsd:string ;
+    rdfs:label "sample description"@en, "description de l'échantillon"@fr ;
+    skos:definition "Description of how a sample was drawn."@en, "Description de la manière dont l'échantillon a été constitué."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000173 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range cao:CAO_0000066 ;
+    rdfs:label "has access restriction"@en, "a pour restriction d'accès"@fr ;
+    skos:definition "States the access restriction on evidence."@en, "Indique la restriction d'accès à la preuve."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000174 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000061 ;
+    rdfs:range xsd:string ;
+    rdfs:label "controlled reference"@en, "référence contrôlée"@fr ;
+    skos:definition "Pointer to restricted material held elsewhere under access control. The material itself is not stored here."@en, "Renvoi vers du matériel restreint conservé ailleurs sous contrôle d'accès. Le matériel lui-même n'est pas stocké ici."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000175 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000062 ;
+    rdfs:range cao:CAO_0000061 ;
+    rdfs:label "uses evidence"@en, "utilise la preuve"@fr ;
+    skos:definition "Links an evidence use to the evidence."@en, "Relie une utilisation de preuve à la preuve."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000176 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000062 ;
+    rdfs:range cao:CAO_0000023 ;
+    rdfs:label "use for criterion"@en, "utilisée pour le critère"@fr ;
+    skos:definition "Links an evidence use to the criterion it supports or contradicts."@en, "Relie une utilisation de preuve au critère qu'elle appuie ou contredit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000177 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000062 ;
+    rdfs:range cao:CAO_0000063 ;
+    rdfs:label "has evidence relation"@en, "a pour relation de preuve"@fr ;
+    skos:definition "States whether the evidence supports, contradicts or is insufficient for the criterion."@en, "Indique si la preuve appuie le critère, le contredit ou est insuffisante."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000178 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000062 ;
+    rdfs:range xsd:string ;
+    rdfs:label "explanation"@en, "explication"@fr ;
+    skos:definition "How the evidence bears on the criterion."@en, "Manière dont la preuve se rapporte au critère."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000179 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000067 ;
+    rdfs:range cao:CAO_0000018 ;
+    rdfs:label "assesses requirement"@en, "évalue l'exigence"@fr ;
+    skos:definition "Links an assessment to the requirement it assesses."@en, "Relie une évaluation à l'exigence qu'elle évalue."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000180 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000067 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "assessed by"@en, "évaluée par"@fr ;
+    skos:definition "Links an assessment to its assessor."@en, "Relie une évaluation à son évaluateur."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" ;
+    skos:relatedMatch prov:wasAssociatedWith ;
+    cao:alignmentNote "PROV-O wasAssociatedWith: PROV links agents to activities; CAO links agents to assessment records." .
+cao:CAO_0000181 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000067 ;
+    rdfs:range cao:CAO_0000068 ;
+    rdfs:label "uses procedure"@en, "utilise la procédure"@fr ;
+    skos:definition "Links an assessment to the procedure followed."@en, "Relie une évaluation à la procédure suivie."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000182 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000067 ;
+    rdfs:range cao:CAO_0000046 ;
+    rdfs:label "has workflow state"@en, "a pour état d'avancement"@fr ;
+    skos:definition "States the progress of an assessment."@en, "Indique l'avancement d'une évaluation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000183 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000067 ;
+    rdfs:range cao:CAO_0000069 ;
+    rdfs:label "has observation"@en, "comporte l'observation"@fr ;
+    skos:definition "Links an assessment to an observation."@en, "Relie une évaluation à une observation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000184 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000067 ;
+    rdfs:range cao:CAO_0000070 ;
+    rdfs:label "has finding"@en, "comporte le constat"@fr ;
+    skos:definition "Links an assessment to a finding."@en, "Relie une évaluation à un constat."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000185 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000069 ;
+    rdfs:range xsd:string ;
+    rdfs:label "observation text"@en, "texte de l'observation"@fr ;
+    skos:definition "What was observed."@en, "Ce qui a été observé."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000186 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000070 ;
+    rdfs:range cao:CAO_0000023 ;
+    rdfs:label "finding criterion"@en, "critère du constat"@fr ;
+    skos:definition "Links a finding to the criterion it judges."@en, "Relie un constat au critère qu'il juge."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000187 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000070 ;
+    rdfs:range cao:CAO_0000044 ;
+    rdfs:label "finding outcome"@en, "résultat du constat"@fr ;
+    skos:definition "States the outcome of a finding."@en, "Indique le résultat d'un constat."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000188 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000070 ;
+    rdfs:range cao:CAO_0000062 ;
+    rdfs:label "has evidence use"@en, "comporte l'utilisation de preuve"@fr ;
+    skos:definition "Links a finding to an evidence use that supports its outcome."@en, "Relie un constat à une utilisation de preuve qui appuie son résultat."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000189 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000042 ;
+    rdfs:range cao:CAO_0000070 ;
+    rdfs:label "based on finding"@en, "fondée sur le constat"@fr ;
+    skos:definition "Links a determination to a finding it rests on."@en, "Relie une détermination à un constat sur lequel elle repose."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000190 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000042 ;
+    rdfs:range cao:CAO_0000067 ;
+    rdfs:label "based on assessment"@en, "fondée sur l'évaluation"@fr ;
+    skos:definition "Links a determination to the assessment behind it."@en, "Relie une détermination à l'évaluation qui la sous-tend."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000191 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000071 ;
+    rdfs:range xsd:date ;
+    rdfs:label "issued on"@en, "émis le"@fr ;
+    skos:definition "Date on which a report was issued."@en, "Date d'émission d'un rapport."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000192 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000071 ;
+    rdfs:range xsd:date ;
+    rdfs:label "information cut-off"@en, "date limite d'information"@fr ;
+    skos:definition "Date after which information was not taken into account in the report."@en, "Date après laquelle l'information n'a pas été prise en compte dans le rapport."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05", "CO-10" .
+cao:CAO_0000193 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000071 ;
+    rdfs:range cao:CAO_0000040 ;
+    rdfs:label "reports decision"@en, "rapporte la décision"@fr ;
+    skos:definition "Links a report to a decision it reports as issued."@en, "Relie un rapport à une décision qu'il rapporte telle qu'émise."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000194 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000072 ;
+    rdfs:range cao:CAO_0000018 ;
+    rdfs:label "exception for"@en, "exception à"@fr ;
+    skos:definition "Links an exception to the requirement it departs from."@en, "Relie une exception à l'exigence à laquelle elle déroge."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000195 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000072 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "granted by"@en, "accordée par"@fr ;
+    skos:definition "Links an exception to the agent who granted it."@en, "Relie une exception à l'agent qui l'a accordée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000196 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000072 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "requires approval from"@en, "exige l'approbation de"@fr ;
+    skos:definition "Links an exception to an agent whose approval it needs to be valid."@en, "Relie une exception à l'agent dont l'approbation est nécessaire à sa validité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000197 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000072 ;
+    rdfs:range cao:CAO_0000077 ;
+    rdfs:label "has approval status"@en, "a pour statut d'approbation"@fr ;
+    skos:definition "States whether the required approval was obtained."@en, "Indique si l'approbation exigée a été obtenue."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000198 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000072 ;
+    rdfs:range xsd:string ;
+    rdfs:label "limits of authority"@en, "limites de l'autorité"@fr ;
+    skos:definition "Statement of what the grantor could and could not authorise."@en, "Énoncé de ce que la personne qui a accordé l'exception pouvait ou non autoriser."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000199 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000072 ;
+    rdfs:range xsd:string ;
+    rdfs:label "exception conditions"@en, "conditions de l'exception"@fr ;
+    skos:definition "Conditions attached to an exception."@en, "Conditions attachées à une exception."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000200 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000072 ;
+    rdfs:label "affects member"@en, "vise le membre"@fr ;
+    skos:definition "Links an exception to a population member it would exclude or relax."@en, "Relie une exception à un membre de la population qu'elle exclurait ou assouplirait."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000201 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000078 ;
+    rdfs:range cao:CAO_0000070 ;
+    rdfs:label "addresses finding"@en, "corrige le constat"@fr ;
+    skos:definition "Links a corrective action to the finding it corrects."@en, "Relie une action corrective au constat qu'elle corrige."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000202 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000078 ;
+    rdfs:range cao:CAO_0000079 ;
+    rdfs:label "has action status"@en, "a pour statut d'action"@fr ;
+    skos:definition "States the status of a corrective action."@en, "Indique le statut d'une action corrective."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000203 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000078 ;
+    rdfs:range xsd:date ;
+    rdfs:label "completed on"@en, "achevée le"@fr ;
+    skos:definition "Date on which corrective work was completed."@en, "Date d'achèvement des travaux correctifs."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000204 a owl:DatatypeProperty ;
+    rdfs:domain cao:CAO_0000078 ;
+    rdfs:range xsd:date ;
+    rdfs:label "verified on"@en, "vérifiée le"@fr ;
+    skos:definition "Date on which completion was verified."@en, "Date de vérification de l'achèvement."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000205 a owl:ObjectProperty ;
+    rdfs:domain cao:CAO_0000078 ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "verified by"@en, "vérifiée par"@fr ;
+    skos:definition "Links a corrective action to the agent who verified completion."@en, "Relie une action corrective à l'agent qui a vérifié son achèvement."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000206 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "proposed by"@en, "proposé par"@fr ;
+    skos:definition "Links a material assertion to the agent who proposed it."@en, "Relie une assertion importante à l'agent qui l'a proposée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-12", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-12" ;
+    skos:broadMatch prov:wasAttributedTo .
+cao:CAO_0000207 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "reviewed by"@en, "révisé par"@fr ;
+    skos:definition "Links a material assertion to the agent who reviewed it."@en, "Relie une assertion importante à l'agent qui l'a révisée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08", "CRGO compliance ontology implementation handoff, 2026-11-26, CO-12", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08", "CO-12" ;
+    skos:broadMatch prov:wasAttributedTo .
+cao:CAO_0000208 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "approved by"@en, "approuvé par"@fr ;
+    skos:definition "Links a material assertion to the agent who approved it."@en, "Relie une assertion importante à l'agent qui l'a approuvée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-12", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-12" ;
+    skos:broadMatch prov:wasAttributedTo .
+cao:CAO_0000209 a owl:ObjectProperty ;
+    rdfs:range cao:CAO_0000015 ;
+    rdfs:label "revised by"@en, "modifié par"@fr ;
+    skos:definition "Links a material assertion to the agent who revised it."@en, "Relie une assertion importante à l'agent qui l'a modifiée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-12", <https://www.w3.org/TR/prov-o/> ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-12" ;
+    skos:broadMatch prov:wasAttributedTo .
+cao:CAO_0000210 a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "approved on"@en, "approuvé le"@fr ;
+    skos:definition "Date on which an assertion was approved."@en, "Date d'approbation d'une assertion."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-12" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-12" .
+cao:CAO_0000211 a owl:ObjectProperty ;
+    rdfs:label "relates to risk scenario"@en, "se rapporte au scénario de risque"@fr ;
+    skos:definition "Integration hook: links a finding or decision to a risk scenario held in a risk model such as CRGO. Range left open."@en, "Point d'intégration : relie un constat ou une décision à un scénario de risque d'un modèle de risque tel que CRGO. Portée laissée ouverte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, section 4 (integration with CRGO)" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "INT" .
+cao:CAO_0000212 a owl:ObjectProperty ;
+    rdfs:label "relates to treatment decision"@en, "se rapporte à la décision de traitement"@fr ;
+    skos:definition "Integration hook: links a finding to a risk treatment decision. Range left open."@en, "Point d'intégration : relie un constat à une décision de traitement du risque. Portée laissée ouverte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, section 4 (integration with CRGO)" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "INT" .
+cao:CAO_0000213 a owl:ObjectProperty ;
+    rdfs:label "relates to policy statement"@en, "se rapporte à l'énoncé de politique"@fr ;
+    skos:definition "Integration hook: links a requirement or control to a policy statement. Range left open."@en, "Point d'intégration : relie une exigence ou un contrôle à un énoncé de politique. Portée laissée ouverte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, section 4 (integration with CRGO)" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "INT" .
+cao:CAO_0000214 a owl:ObjectProperty ;
+    rdfs:label "supported by record"@en, "appuyé par l'enregistrement"@fr ;
+    skos:definition "Integration hook: links a fact or evidence to an inventory, configuration or log record that establishes it. Range left open."@en, "Point d'intégration : relie un fait ou une preuve à un enregistrement d'inventaire, de configuration ou de journal qui l'établit. Portée laissée ouverte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, section 4 (integration with CRGO)" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "INT" .
+cao:CAO_0000215 a owl:ObjectProperty ;
+    rdfs:label "relates to security event"@en, "se rapporte à l'événement de sécurité"@fr ;
+    skos:definition "Integration hook: links an observation, evidence or triggering event to an alert, event, case or playbook run. Range left open."@en, "Point d'intégration : relie une observation, une preuve ou un événement déclencheur à une alerte, un événement, un dossier ou une exécution de scénario d'intervention. Portée laissée ouverte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, section 4 (integration with CRGO)" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "INT" .
+
+# ---- individuals (value sets)
+cao:CAO_0000216 a owl:NamedIndividual, cao:CAO_0000013 ;
+    rdfs:label "statute"@en, "loi"@fr ;
+    skos:definition "The instrument binds the entity directly by law."@en, "L'instrument lie directement l'entité par l'effet de la loi."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000217 a owl:NamedIndividual, cao:CAO_0000013 ;
+    rdfs:label "contractual incorporation"@en, "incorporation contractuelle"@fr ;
+    skos:definition "The instrument binds the entity because a contract incorporates it."@en, "L'instrument lie l'entité parce qu'un contrat l'incorpore."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000218 a owl:NamedIndividual, cao:CAO_0000013 ;
+    rdfs:label "adoption by policy"@en, "adoption par politique"@fr ;
+    skos:definition "The instrument binds the entity because its own policy adopts it."@en, "L'instrument lie l'entité parce que sa propre politique l'adopte."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000219 a owl:NamedIndividual, cao:CAO_0000013 ;
+    rdfs:label "voluntary adoption"@en, "adoption volontaire"@fr ;
+    skos:definition "The entity chose to follow the instrument without legal or contractual compulsion."@en, "L'entité a choisi de suivre l'instrument sans contrainte légale ni contractuelle."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-01" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-01" .
+cao:CAO_0000220 a owl:NamedIndividual, cao:CAO_0000043 ;
+    rdfs:label "applicable"@en, "applicable"@fr ;
+    skos:definition "The requirement governs the subject in the stated circumstances."@en, "L'exigence régit le sujet dans les circonstances indiquées."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000221 a owl:NamedIndividual, cao:CAO_0000043 ;
+    rdfs:label "not applicable"@en, "non applicable"@fr ;
+    skos:definition "The requirement does not govern the subject in the stated circumstances."@en, "L'exigence ne régit pas le sujet dans les circonstances indiquées."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000222 a owl:NamedIndividual, cao:CAO_0000043 ;
+    rdfs:label "undetermined"@en, "indéterminée"@fr ;
+    skos:definition "Applicability cannot be decided because a necessary fact is missing."@en, "L'applicabilité ne peut être tranchée parce qu'un fait nécessaire manque."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-04" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-04" .
+cao:CAO_0000223 a owl:NamedIndividual, cao:CAO_0000044 ;
+    rdfs:label "satisfied"@en, "respectée"@fr ;
+    skos:definition "Evidence justifies the conclusion that the requirement was met for the scope and period."@en, "Les preuves justifient la conclusion que l'exigence a été respectée pour le périmètre et la période."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000224 a owl:NamedIndividual, cao:CAO_0000044 ;
+    rdfs:label "breached"@en, "enfreinte"@fr ;
+    skos:definition "Evidence justifies the conclusion that the requirement was not met."@en, "Les preuves justifient la conclusion que l'exigence n'a pas été respectée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000225 a owl:NamedIndividual, cao:CAO_0000044 ;
+    rdfs:label "inconclusive"@en, "non concluante"@fr ;
+    skos:definition "Evidence does not allow either conclusion."@en, "Les preuves ne permettent aucune des deux conclusions."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000226 a owl:NamedIndividual, cao:CAO_0000045 ;
+    rdfs:label "full"@en, "complète"@fr ;
+    skos:definition "The design addresses the whole requirement. It does not show that the control operates."@en, "La conception répond à toute l'exigence. Elle ne démontre pas que le contrôle fonctionne."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000227 a owl:NamedIndividual, cao:CAO_0000045 ;
+    rdfs:label "partial"@en, "partielle"@fr ;
+    skos:definition "The design addresses part of the requirement. A remaining gap is recorded."@en, "La conception répond à une partie de l'exigence. Un écart restant est consigné."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000228 a owl:NamedIndividual, cao:CAO_0000045 ;
+    rdfs:label "none"@en, "nulle"@fr ;
+    skos:definition "The design does not address the requirement."@en, "La conception ne répond pas à l'exigence."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000229 a owl:NamedIndividual, cao:CAO_0000045 ;
+    rdfs:label "unassessed"@en, "non évaluée"@fr ;
+    skos:definition "Coverage has not been assessed."@en, "La couverture n'a pas été évaluée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-07" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-07" .
+cao:CAO_0000230 a owl:NamedIndividual, cao:CAO_0000046 ;
+    rdfs:label "planned"@en, "prévue"@fr ;
+    skos:definition "Assessment is planned and has not started."@en, "L'évaluation est prévue et n'a pas commencé."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000231 a owl:NamedIndividual, cao:CAO_0000046 ;
+    rdfs:label "in progress"@en, "en cours"@fr ;
+    skos:definition "Assessment work has started and is not finished."@en, "Les travaux d'évaluation ont commencé et ne sont pas terminés."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000232 a owl:NamedIndividual, cao:CAO_0000046 ;
+    rdfs:label "completed"@en, "terminée"@fr ;
+    skos:definition "Assessment work is finished, whatever the conclusion."@en, "Les travaux d'évaluation sont terminés, quelle que soit la conclusion."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-10" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "high" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-10" .
+cao:CAO_0000233 a owl:NamedIndividual, cao:CAO_0000039 ;
+    rdfs:label "every calendar quarter"@en, "chaque trimestre civil"@fr ;
+    skos:definition "The duty recurs in each calendar quarter."@en, "L'obligation revient à chaque trimestre civil."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000234 a owl:NamedIndividual, cao:CAO_0000039 ;
+    rdfs:label "every calendar month"@en, "chaque mois civil"@fr ;
+    skos:definition "The duty recurs in each calendar month."@en, "L'obligation revient à chaque mois civil."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000235 a owl:NamedIndividual, cao:CAO_0000039 ;
+    rdfs:label "every calendar year"@en, "chaque année civile"@fr ;
+    skos:definition "The duty recurs in each calendar year."@en, "L'obligation revient à chaque année civile."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000236 a owl:NamedIndividual, cao:CAO_0000039 ;
+    rdfs:label "on each triggering event"@en, "à chaque événement déclencheur"@fr ;
+    skos:definition "The duty arises each time a triggering event occurs."@en, "L'obligation naît chaque fois qu'un événement déclencheur se produit."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000237 a owl:NamedIndividual, cao:CAO_0000039 ;
+    rdfs:label "once"@en, "une seule fois"@fr ;
+    skos:definition "The duty arises once."@en, "L'obligation naît une seule fois."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-05" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-05" .
+cao:CAO_0000238 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "legal duty holder"@en, "débiteur légal"@fr ;
+    skos:definition "Agent that owes the duty in law or contract."@en, "Agent qui doit s'acquitter de l'obligation en droit ou par contrat."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000239 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "operator"@en, "exploitant"@fr ;
+    skos:definition "Agent that runs the activity or system the duty concerns."@en, "Agent qui exploite l'activité ou le système visé par l'obligation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000240 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "control owner"@en, "responsable du contrôle"@fr ;
+    skos:definition "Agent accountable for a control working as designed."@en, "Agent responsable du bon fonctionnement d'un contrôle selon sa conception."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000241 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "evidence provider"@en, "fournisseur de preuves"@fr ;
+    skos:definition "Agent that supplies evidence."@en, "Agent qui fournit des preuves."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000242 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "assessor"@en, "évaluateur"@fr ;
+    skos:definition "Agent that assesses and judges."@en, "Agent qui évalue et juge."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000243 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "approver"@en, "approbateur"@fr ;
+    skos:definition "Agent that approves a record, exception or report."@en, "Agent qui approuve un enregistrement, une exception ou un rapport."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000244 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "third party"@en, "tiers"@fr ;
+    skos:definition "Agent outside the duty holder that takes part in meeting the duty."@en, "Agent extérieur au débiteur qui participe au respect de l'obligation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000245 a owl:NamedIndividual, cao:CAO_0000048 ;
+    rdfs:label "recipient"@en, "bénéficiaire"@fr ;
+    skos:definition "Agent to whom the duty is owed or the outcome delivered."@en, "Agent envers qui l'obligation est due ou à qui le résultat est livré."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-06" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-06" .
+cao:CAO_0000246 a owl:NamedIndividual, cao:CAO_0000057 ;
+    rdfs:label "equivalent"@en, "équivalente"@fr ;
+    skos:definition "Source and target cover the same ground."@en, "L'origine et la cible couvrent le même terrain."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000247 a owl:NamedIndividual, cao:CAO_0000057 ;
+    rdfs:label "source is subset of target"@en, "origine incluse dans la cible"@fr ;
+    skos:definition "Meeting the target meets all of the source, and the target asks for more."@en, "Respecter la cible suffit à respecter toute l'origine, et la cible demande davantage."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000248 a owl:NamedIndividual, cao:CAO_0000057 ;
+    rdfs:label "source is superset of target"@en, "origine plus large que la cible"@fr ;
+    skos:definition "The source asks for more than the target."@en, "L'origine demande davantage que la cible."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000249 a owl:NamedIndividual, cao:CAO_0000057 ;
+    rdfs:label "intersects"@en, "se recoupent"@fr ;
+    skos:definition "Source and target overlap without either containing the other."@en, "L'origine et la cible se recoupent sans que l'une contienne l'autre."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000250 a owl:NamedIndividual, cao:CAO_0000057 ;
+    rdfs:label "no relationship"@en, "aucune relation"@fr ;
+    skos:definition "Source and target were compared and do not correspond."@en, "L'origine et la cible ont été comparées et ne correspondent pas."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000251 a owl:NamedIndividual, cao:CAO_0000058 ;
+    rdfs:label "source to target"@en, "de l'origine vers la cible"@fr ;
+    skos:definition "The mapping holds from source to target only."@en, "La correspondance n'est valable que de l'origine vers la cible."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000252 a owl:NamedIndividual, cao:CAO_0000058 ;
+    rdfs:label "both directions"@en, "dans les deux sens"@fr ;
+    skos:definition "The mapping holds in both directions."@en, "La correspondance est valable dans les deux sens."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000253 a owl:NamedIndividual, cao:CAO_0000060 ;
+    rdfs:label "actor difference"@en, "différence d'acteur"@fr ;
+    skos:definition "The elements address different actors."@en, "Les éléments visent des acteurs différents."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000254 a owl:NamedIndividual, cao:CAO_0000060 ;
+    rdfs:label "population difference"@en, "différence de population"@fr ;
+    skos:definition "The elements cover different populations."@en, "Les éléments couvrent des populations différentes."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000255 a owl:NamedIndividual, cao:CAO_0000060 ;
+    rdfs:label "scope difference"@en, "différence de portée"@fr ;
+    skos:definition "The elements have different scope."@en, "Les éléments ont une portée différente."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000256 a owl:NamedIndividual, cao:CAO_0000060 ;
+    rdfs:label "timing difference"@en, "différence de délai"@fr ;
+    skos:definition "The elements set different timing or frequency."@en, "Les éléments fixent un délai ou une fréquence différents."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000257 a owl:NamedIndividual, cao:CAO_0000060 ;
+    rdfs:label "evidence difference"@en, "différence de preuve"@fr ;
+    skos:definition "The elements call for different evidence."@en, "Les éléments exigent des preuves différentes."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-08" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-08" .
+cao:CAO_0000258 a owl:NamedIndividual, cao:CAO_0000063 ;
+    rdfs:label "supports"@en, "appuie"@fr ;
+    skos:definition "Evidence supports the criterion."@en, "La preuve appuie le critère."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000259 a owl:NamedIndividual, cao:CAO_0000063 ;
+    rdfs:label "contradicts"@en, "contredit"@fr ;
+    skos:definition "Evidence contradicts the criterion."@en, "La preuve contredit le critère."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000260 a owl:NamedIndividual, cao:CAO_0000063 ;
+    rdfs:label "insufficient"@en, "insuffisante"@fr ;
+    skos:definition "Evidence bears on the criterion but cannot decide it."@en, "La preuve se rapporte au critère mais ne peut le trancher."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000261 a owl:NamedIndividual, cao:CAO_0000064 ;
+    rdfs:label "examination of records"@en, "examen de documents"@fr ;
+    skos:definition "Evidence collected by examining documents or records."@en, "Preuve collectée par l'examen de documents ou de registres."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000262 a owl:NamedIndividual, cao:CAO_0000064 ;
+    rdfs:label "interview"@en, "entrevue"@fr ;
+    skos:definition "Evidence collected by questioning people."@en, "Preuve collectée en interrogeant des personnes."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000263 a owl:NamedIndividual, cao:CAO_0000064 ;
+    rdfs:label "test or reperformance"@en, "essai ou réexécution"@fr ;
+    skos:definition "Evidence collected by testing or repeating the activity."@en, "Preuve collectée par un essai ou la réexécution de l'activité."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000264 a owl:NamedIndividual, cao:CAO_0000064 ;
+    rdfs:label "system export"@en, "extraction système"@fr ;
+    skos:definition "Evidence collected as an export from a system."@en, "Preuve collectée sous forme d'extraction d'un système."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000265 a owl:NamedIndividual, cao:CAO_0000065 ;
+    rdfs:label "full population"@en, "population complète"@fr ;
+    skos:definition "Evidence covers the whole population."@en, "La preuve couvre toute la population."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000266 a owl:NamedIndividual, cao:CAO_0000065 ;
+    rdfs:label "sample"@en, "échantillon"@fr ;
+    skos:definition "Evidence covers a sample."@en, "La preuve couvre un échantillon."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000267 a owl:NamedIndividual, cao:CAO_0000065 ;
+    rdfs:label "unknown"@en, "inconnue"@fr ;
+    skos:definition "The share of the population covered cannot be established."@en, "La part de la population couverte ne peut être établie."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000268 a owl:NamedIndividual, cao:CAO_0000066 ;
+    rdfs:label "unrestricted"@en, "sans restriction"@fr ;
+    skos:definition "Evidence can be shared with anyone concerned."@en, "La preuve peut être communiquée à toute personne concernée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000269 a owl:NamedIndividual, cao:CAO_0000066 ;
+    rdfs:label "confidential"@en, "confidentielle"@fr ;
+    skos:definition "Evidence is limited to the parties to the assessment."@en, "La preuve est réservée aux parties à l'évaluation."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000270 a owl:NamedIndividual, cao:CAO_0000066 ;
+    rdfs:label "restricted"@en, "à accès restreint"@fr ;
+    skos:definition "Evidence is held under access control and referred to, not copied."@en, "La preuve est conservée sous contrôle d'accès et citée, non copiée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-09" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "medium" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-09" .
+cao:CAO_0000271 a owl:NamedIndividual, cao:CAO_0000077 ;
+    rdfs:label "approval obtained"@en, "approbation obtenue"@fr ;
+    skos:definition "The required approval was given."@en, "L'approbation exigée a été donnée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000272 a owl:NamedIndividual, cao:CAO_0000077 ;
+    rdfs:label "approval not obtained"@en, "approbation non obtenue"@fr ;
+    skos:definition "The required approval was not given."@en, "L'approbation exigée n'a pas été donnée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000273 a owl:NamedIndividual, cao:CAO_0000077 ;
+    rdfs:label "approval pending"@en, "approbation en attente"@fr ;
+    skos:definition "The required approval has been requested and not yet decided."@en, "L'approbation exigée a été demandée et n'a pas encore été tranchée."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000274 a owl:NamedIndividual, cao:CAO_0000079 ;
+    rdfs:label "open"@en, "ouverte"@fr ;
+    skos:definition "Corrective work has not been completed."@en, "Les travaux correctifs ne sont pas achevés."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000275 a owl:NamedIndividual, cao:CAO_0000079 ;
+    rdfs:label "completed, not verified"@en, "achevée, non vérifiée"@fr ;
+    skos:definition "Corrective work is done and awaits verification."@en, "Les travaux correctifs sont faits et attendent d'être vérifiés."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+cao:CAO_0000276 a owl:NamedIndividual, cao:CAO_0000079 ;
+    rdfs:label "closed"@en, "fermée"@fr ;
+    skos:definition "Corrective work is done and verified."@en, "Les travaux correctifs sont faits et vérifiés."@fr ;
+    dcterms:source "CRGO compliance ontology implementation handoff, 2026-11-26, CO-11" ;
+    cao:governanceStatus "proposed" ;
+    cao:confidence "low" ;
+    cao:termProposedBy "Claude (AI-assisted draft)" ;
+    cao:introducedIn "0.1.0" ;
+    cao:requirementRef "CO-11" .
+
+# ---- disjointness and distinctness
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000001 cao:CAO_0000009 cao:CAO_0000010 cao:CAO_0000011 cao:CAO_0000012 cao:CAO_0000018 cao:CAO_0000023 cao:CAO_0000024 cao:CAO_0000025 cao:CAO_0000026 cao:CAO_0000033 cao:CAO_0000034 cao:CAO_0000038 cao:CAO_0000040 cao:CAO_0000049 cao:CAO_0000050 cao:CAO_0000051 cao:CAO_0000052 cao:CAO_0000053 cao:CAO_0000056 cao:CAO_0000059 cao:CAO_0000061 cao:CAO_0000062 cao:CAO_0000067 cao:CAO_0000068 cao:CAO_0000069 cao:CAO_0000070 cao:CAO_0000071 cao:CAO_0000072 cao:CAO_0000078 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000013 cao:CAO_0000043 cao:CAO_0000044 cao:CAO_0000045 cao:CAO_0000046 cao:CAO_0000039 cao:CAO_0000048 cao:CAO_0000057 cao:CAO_0000058 cao:CAO_0000060 cao:CAO_0000063 cao:CAO_0000064 cao:CAO_0000065 cao:CAO_0000066 cao:CAO_0000077 cao:CAO_0000079 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000002 cao:CAO_0000003 cao:CAO_0000004 cao:CAO_0000005 cao:CAO_0000006 cao:CAO_0000007 cao:CAO_0000008 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000019 cao:CAO_0000020 cao:CAO_0000021 cao:CAO_0000022 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000041 cao:CAO_0000042 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000073 cao:CAO_0000074 cao:CAO_0000075 cao:CAO_0000076 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000016 cao:CAO_0000017 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000054 cao:CAO_0000055 ) .
+[] a owl:AllDisjointClasses ; owl:members ( cao:CAO_0000015 cao:CAO_0000035 cao:CAO_0000014 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000216 cao:CAO_0000217 cao:CAO_0000218 cao:CAO_0000219 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000220 cao:CAO_0000221 cao:CAO_0000222 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000223 cao:CAO_0000224 cao:CAO_0000225 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000226 cao:CAO_0000227 cao:CAO_0000228 cao:CAO_0000229 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000230 cao:CAO_0000231 cao:CAO_0000232 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000233 cao:CAO_0000234 cao:CAO_0000235 cao:CAO_0000236 cao:CAO_0000237 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000238 cao:CAO_0000239 cao:CAO_0000240 cao:CAO_0000241 cao:CAO_0000242 cao:CAO_0000243 cao:CAO_0000244 cao:CAO_0000245 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000246 cao:CAO_0000247 cao:CAO_0000248 cao:CAO_0000249 cao:CAO_0000250 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000251 cao:CAO_0000252 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000253 cao:CAO_0000254 cao:CAO_0000255 cao:CAO_0000256 cao:CAO_0000257 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000258 cao:CAO_0000259 cao:CAO_0000260 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000261 cao:CAO_0000262 cao:CAO_0000263 cao:CAO_0000264 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000265 cao:CAO_0000266 cao:CAO_0000267 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000268 cao:CAO_0000269 cao:CAO_0000270 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000271 cao:CAO_0000272 cao:CAO_0000273 ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( cao:CAO_0000274 cao:CAO_0000275 cao:CAO_0000276 ) .

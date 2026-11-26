@@ -1,0 +1,3 @@
+# Invalid case: mapping-missing-source-version
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: A mapping names the source version.
+REMOVE <https://leger.ca/cao/fixture/MapA1_Iso> cao:CAO_0000158 <https://leger.ca/cao/fixture/ContractA_v1>

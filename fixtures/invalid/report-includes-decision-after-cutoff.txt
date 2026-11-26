@@ -1,0 +1,3 @@
+# Invalid case: report-includes-decision-after-cutoff
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: A report cannot include a decision recorded after its information cut-off.
+ADD    <https://leger.ca/cao/fixture/RptB_Q1> cao:CAO_0000193 <https://leger.ca/cao/fixture/CDB_Review_Q1_2>

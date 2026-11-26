@@ -1,0 +1,3 @@
+# Invalid case: undetermined-without-missing-fact
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: An undetermined applicability decision must identify the missing fact.
+REMOVE <https://leger.ca/cao/fixture/ADB_DR> cao:CAO_0000126 "Whether the disaster-recovery environment is administered with privileged accounts that Contract B covers has not been confirmed."

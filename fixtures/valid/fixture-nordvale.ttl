@@ -1,0 +1,1365 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix cao: <https://leger.ca/cao/> .
+@prefix ex: <https://leger.ca/cao/fixture/> .
+
+# Fictional acceptance fixture (handoff section 5). Test conditions only: not an interpretation of any real law or contract.
+<https://leger.ca/cao/fixture> a owl:Ontology ; owl:imports <https://leger.ca/cao/> ;
+    rdfs:comment "Fictional fixture for AT-01 to AT-07. No real organisation, contract or person."@en .
+
+ex:Nordvale a owl:NamedIndividual, cao:CAO_0000016 ;
+    rdfs:label "Nordvale Hosting Inc. (fictional supplier)"@en .
+
+ex:AcmeRetail a owl:NamedIndividual, cao:CAO_0000016 ;
+    rdfs:label "Acme Retail Ltd. (fictional customer A)"@en .
+
+ex:BrightwaterBank a owl:NamedIndividual, cao:CAO_0000016 ;
+    rdfs:label "Brightwater Bank Ltd. (fictional customer B)"@en .
+
+ex:CorvidMSP a owl:NamedIndividual, cao:CAO_0000016 ;
+    rdfs:label "Corvid Managed Services (fictional managed service provider)"@en .
+
+ex:PatGagnon a owl:NamedIndividual, cao:CAO_0000017 ;
+    rdfs:label "Pat Gagnon, IAM operations lead at Nordvale (fictional)"@en .
+
+ex:LucieRoy a owl:NamedIndividual, cao:CAO_0000017 ;
+    rdfs:label "Lucie Roy, internal auditor at Nordvale (fictional)"@en .
+
+ex:MarcelTremblay a owl:NamedIndividual, cao:CAO_0000017 ;
+    rdfs:label "Marcel Tremblay, operations manager at Nordvale (fictional)"@en .
+
+ex:DanaOkoye a owl:NamedIndividual, cao:CAO_0000017 ;
+    rdfs:label "Dana Okoye, security officer at Acme Retail (fictional)"@en .
+
+ex:SamLevesque a owl:NamedIndividual, cao:CAO_0000017 ;
+    rdfs:label "Sam Levesque, compliance manager at Nordvale (fictional)"@en .
+
+ex:JurQC a owl:NamedIndividual, cao:CAO_0000014 ;
+    rdfs:label "Québec, Canada"@en .
+
+ex:JurIntl a owl:NamedIndividual, cao:CAO_0000014 ;
+    rdfs:label "International (standards body)"@en .
+
+ex:EnvA a owl:NamedIndividual, cao:CAO_0000035 ;
+    rdfs:label "Hosted environment of Acme Retail (fictional)"@en .
+
+ex:EnvB a owl:NamedIndividual, cao:CAO_0000035 ;
+    rdfs:label "Hosted environment of Brightwater Bank (fictional)"@en .
+
+ex:EnvB_DR a owl:NamedIndividual, cao:CAO_0000035 ;
+    rdfs:label "Disaster-recovery environment requested by Brightwater Bank (fictional)"@en .
+
+ex:PrivilegedAccount a owl:Class ; rdfs:subClassOf obo:BFO_0000031 ; rdfs:label "privileged account (fixture class)"@en .
+
+ex:ContractA a owl:NamedIndividual, cao:CAO_0000004 ;
+    rdfs:label "Hosting services agreement, Nordvale and Acme Retail (fictional)"@en ;
+    dcterms:title "Hosting services agreement, Nordvale and Acme Retail"@en ;
+    cao:CAO_0000082 ex:Nordvale, ex:AcmeRetail ;
+    cao:CAO_0000083 ex:JurQC .
+
+ex:ContractB a owl:NamedIndividual, cao:CAO_0000004 ;
+    rdfs:label "Hosting services agreement, Nordvale and Brightwater Bank (fictional)"@en ;
+    dcterms:title "Hosting services agreement, Nordvale and Brightwater Bank"@en ;
+    cao:CAO_0000082 ex:Nordvale, ex:BrightwaterBank ;
+    cao:CAO_0000083 ex:JurQC .
+
+ex:Iso27002 a owl:NamedIndividual, cao:CAO_0000005 ;
+    rdfs:label "ISO/IEC 27002 (external standard, used as mapping target)"@en ;
+    dcterms:title "ISO/IEC 27002 Information security controls"@en ;
+    cao:CAO_0000081 ex:IsoBody ;
+    cao:CAO_0000083 ex:JurIntl .
+
+ex:IsoBody a owl:NamedIndividual, cao:CAO_0000016 ;
+    rdfs:label "Standards body (stand-in for the issuer of the external standard)"@en .
+
+ex:ContractA_v1 a owl:NamedIndividual, cao:CAO_0000009 ;
+    rdfs:label "Contract A, version 1.0"@en ;
+    cao:CAO_0000080 ex:ContractA ;
+    cao:CAO_0000117 "1.0" ;
+    dcterms:language "en" ;
+    cao:CAO_0000113 "2025-12-10"^^xsd:date ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000115 "2026-06-30"^^xsd:date .
+
+ex:ContractA_v2 a owl:NamedIndividual, cao:CAO_0000009 ;
+    rdfs:label "Contract A, version 2.0 (Amendment 1)"@en ;
+    cao:CAO_0000080 ex:ContractA ;
+    cao:CAO_0000117 "2.0 (Amendment 1)" ;
+    dcterms:language "en" ;
+    cao:CAO_0000113 "2026-05-15"^^xsd:date ;
+    cao:CAO_0000114 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000093 ex:ContractA_v1 ;
+    cao:CAO_0000094 ex:ContractA_v1 .
+
+ex:ContractB_v1 a owl:NamedIndividual, cao:CAO_0000009 ;
+    rdfs:label "Contract B, version 1.0"@en ;
+    cao:CAO_0000080 ex:ContractB ;
+    cao:CAO_0000117 "1.0" ;
+    dcterms:language "en" ;
+    cao:CAO_0000113 "2025-11-20"^^xsd:date ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:Iso27002_2022 a owl:NamedIndividual, cao:CAO_0000009 ;
+    rdfs:label "ISO/IEC 27002, 2022 edition"@en ;
+    cao:CAO_0000080 ex:Iso27002 ;
+    cao:CAO_0000117 "2022" ;
+    dcterms:language "en" ;
+    cao:CAO_0000113 "2022-02-15"^^xsd:date ;
+    cao:CAO_0000114 "2022-02-15"^^xsd:date .
+
+ex:BB_A1 a owl:NamedIndividual, cao:CAO_0000012 ;
+    rdfs:label "Contract A version 1.0 binds Nordvale"@en ;
+    cao:CAO_0000086 ex:Nordvale ;
+    cao:CAO_0000085 ex:ContractA_v1 ;
+    cao:CAO_0000087 cao:CAO_0000217 ;
+    cao:CAO_0000127 "Nordvale signed the contract as supplier; the duties bind it by agreement." ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:BB_A2 a owl:NamedIndividual, cao:CAO_0000012 ;
+    rdfs:label "Contract A version 2.0 binds Nordvale"@en ;
+    cao:CAO_0000086 ex:Nordvale ;
+    cao:CAO_0000085 ex:ContractA_v2 ;
+    cao:CAO_0000087 cao:CAO_0000217 ;
+    cao:CAO_0000127 "Nordvale signed the contract as supplier; the duties bind it by agreement." ;
+    cao:CAO_0000114 "2026-07-01"^^xsd:date .
+
+ex:BB_B1 a owl:NamedIndividual, cao:CAO_0000012 ;
+    rdfs:label "Contract B version 1.0 binds Nordvale"@en ;
+    cao:CAO_0000086 ex:Nordvale ;
+    cao:CAO_0000085 ex:ContractB_v1 ;
+    cao:CAO_0000087 cao:CAO_0000217 ;
+    cao:CAO_0000127 "Nordvale signed the contract as supplier; the duties bind it by agreement." ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:ProvA1_71 a owl:NamedIndividual, cao:CAO_0000010 ;
+    rdfs:label "Contract A v1.0, clause 7.1"@en ;
+    cao:CAO_0000088 ex:ContractA_v1 ;
+    cao:CAO_0000089 "Contract A, v1.0, clause 7.1" ;
+    cao:CAO_0000090 "The Supplier shall review all privileged accounts used to administer the Customer's hosted environment every calendar quarter."@en, "Le fournisseur doit examiner tous les comptes privilégiés servant à administrer l'environnement hébergé du client chaque trimestre civil."@fr .
+
+ex:ProvA1_72 a owl:NamedIndividual, cao:CAO_0000010 ;
+    rdfs:label "Contract A v1.0, clause 7.2"@en ;
+    cao:CAO_0000088 ex:ContractA_v1 ;
+    cao:CAO_0000089 "Contract A, v1.0, clause 7.2" ;
+    cao:CAO_0000090 "The Supplier shall retain the approved review record for one year after approval."@en .
+
+ex:ProvA1_73 a owl:NamedIndividual, cao:CAO_0000010 ;
+    rdfs:label "Contract A v1.0, clause 7.3"@en ;
+    cao:CAO_0000088 ex:ContractA_v1 ;
+    cao:CAO_0000089 "Contract A, v1.0, clause 7.3" ;
+    cao:CAO_0000090 "Any exclusion of an account from the review requires the Customer's approval."@en .
+
+ex:ProvA2_71 a owl:NamedIndividual, cao:CAO_0000010 ;
+    rdfs:label "Contract A v2.0, clause 7.1"@en ;
+    cao:CAO_0000088 ex:ContractA_v2 ;
+    cao:CAO_0000089 "Contract A, v2.0, clause 7.1" ;
+    cao:CAO_0000090 "The Supplier shall review all privileged accounts used to administer the Customer's hosted environment every calendar month."@en .
+
+ex:ProvB1_71 a owl:NamedIndividual, cao:CAO_0000010 ;
+    rdfs:label "Contract B v1.0, clause 7.1"@en ;
+    cao:CAO_0000088 ex:ContractB_v1 ;
+    cao:CAO_0000089 "Contract B, v1.0, clause 7.1" ;
+    cao:CAO_0000090 "The Supplier shall review all privileged accounts used to administer the Customer's hosted environment within fifteen days after the end of each calendar quarter."@en .
+
+ex:ProvIso_82 a owl:NamedIndividual, cao:CAO_0000010 ;
+    rdfs:label "ISO/IEC 27002:2022, control 8.2 (privileged access rights)"@en ;
+    cao:CAO_0000088 ex:Iso27002_2022 ;
+    cao:CAO_0000089 "ISO/IEC 27002:2022, control 8.2" ;
+    cao:CAO_0000090 "[Wording not reproduced; see the standard.]"@en .
+
+ex:IntA1_Review a owl:NamedIndividual, cao:CAO_0000011 ;
+    rdfs:label "Interpretation of Contract A v1.0, 7.1"@en ;
+    cao:CAO_0000091 ex:ProvA1_71 ;
+    cao:CAO_0000092 "All accounts holding administrative privileges over Acme Retail's hosted environment, service accounts included, are in the population. The review must be completed and approved by the last day of each calendar quarter."@en ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date .
+
+ex:IntA1_Retain a owl:NamedIndividual, cao:CAO_0000011 ;
+    rdfs:label "Interpretation of Contract A v1.0, 7.2"@en ;
+    cao:CAO_0000091 ex:ProvA1_72 ;
+    cao:CAO_0000092 "The approved review record is kept until the first anniversary of its approval date."@en ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date .
+
+ex:IntA1_Excl a owl:NamedIndividual, cao:CAO_0000011 ;
+    rdfs:label "Interpretation of Contract A v1.0, 7.3"@en ;
+    cao:CAO_0000091 ex:ProvA1_73 ;
+    cao:CAO_0000092 "An account may leave the population only with the Customer's approval. Nordvale managers cannot approve an exclusion for the Customer."@en ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date .
+
+ex:IntA2_Review a owl:NamedIndividual, cao:CAO_0000011 ;
+    rdfs:label "Interpretation of Contract A v2.0, 7.1"@en ;
+    cao:CAO_0000091 ex:ProvA2_71 ;
+    cao:CAO_0000092 "Same population as version 1.0. The review must be completed and approved by the last day of each calendar month."@en ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000131 "2026-06-02"^^xsd:date .
+
+ex:IntB1_Review a owl:NamedIndividual, cao:CAO_0000011 ;
+    rdfs:label "Interpretation of Contract B v1.0, 7.1"@en ;
+    cao:CAO_0000091 ex:ProvB1_71 ;
+    cao:CAO_0000092 "All privileged accounts in Brightwater's environment, including those administered by the managed service provider. The review is due by the fifteenth day after the end of the quarter, that day included."@en ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date .
+
+ex:CritA1_Complete a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A1: review completed by quarter-end"@en .
+
+ex:CritA1_AllAcct a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A1: all privileged accounts reconciled to the inventory and reviewed"@en .
+
+ex:CritA1_Approved a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A1: review record approved"@en .
+
+ex:CritA_Retain a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A: approved record retained for one year after approval"@en .
+
+ex:CritA_NoExcl a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A: no account excluded without Customer approval"@en .
+
+ex:CritA2_Complete a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A2: review completed by month-end"@en .
+
+ex:CritA2_AllAcct a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A2: all privileged accounts reconciled to the inventory and reviewed"@en .
+
+ex:CritA2_Approved a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "A2: review record approved"@en .
+
+ex:CritB1_Complete a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "B1: review completed by the fifteenth day after quarter-end"@en .
+
+ex:CritB1_AllAcct a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "B1: all privileged accounts reconciled to the inventory and reviewed"@en .
+
+ex:CritB1_Approved a owl:NamedIndividual, cao:CAO_0000023 ;
+    rdfs:label "B1: review record approved"@en .
+
+ex:ReqA_Review_v1 a owl:NamedIndividual, cao:CAO_0000019 ;
+    rdfs:label "Review privileged accounts quarterly (Contract A v1.0)"@en ;
+    cao:CAO_0000095 ex:ProvA1_71 ;
+    cao:CAO_0000096 ex:IntA1_Review ;
+    cao:CAO_0000099 ex:Nordvale ;
+    cao:CAO_0000100 ex:AcmeRetail ;
+    cao:CAO_0000103 "review" ;
+    cao:CAO_0000104 "all privileged accounts used to administer the customer's hosted environment" ;
+    cao:CAO_0000105 "A completed and approved review record covering every account, each calendar quarter" ;
+    cao:CAO_0000097 ex:CritA1_Complete, ex:CritA1_AllAcct, ex:CritA1_Approved ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000115 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000107 cao:CAO_0000233 .
+
+ex:ReqA_Retain_v1 a owl:NamedIndividual, cao:CAO_0000019 ;
+    rdfs:label "Retain the approved review record for one year (Contract A v1.0)"@en ;
+    cao:CAO_0000095 ex:ProvA1_72 ;
+    cao:CAO_0000096 ex:IntA1_Retain ;
+    cao:CAO_0000099 ex:Nordvale ;
+    cao:CAO_0000100 ex:AcmeRetail ;
+    cao:CAO_0000103 "retain" ;
+    cao:CAO_0000104 "the approved review record" ;
+    cao:CAO_0000105 "The record is available until one year after its approval" ;
+    cao:CAO_0000097 ex:CritA_Retain ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000107 cao:CAO_0000236 .
+
+ex:ReqA_Excl_v1 a owl:NamedIndividual, cao:CAO_0000020 ;
+    rdfs:label "Do not exclude accounts without Customer approval (Contract A v1.0)"@en ;
+    cao:CAO_0000095 ex:ProvA1_73 ;
+    cao:CAO_0000096 ex:IntA1_Excl ;
+    cao:CAO_0000099 ex:Nordvale ;
+    cao:CAO_0000100 ex:AcmeRetail ;
+    cao:CAO_0000103 "exclude an account from the review" ;
+    cao:CAO_0000104 "a privileged account" ;
+    cao:CAO_0000105 "Every exclusion has the Customer's approval" ;
+    cao:CAO_0000097 ex:CritA_NoExcl ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000107 cao:CAO_0000236 .
+
+ex:ReqA_Review_v2 a owl:NamedIndividual, cao:CAO_0000019 ;
+    rdfs:label "Review privileged accounts monthly (Contract A v2.0)"@en ;
+    cao:CAO_0000095 ex:ProvA2_71 ;
+    cao:CAO_0000096 ex:IntA2_Review ;
+    cao:CAO_0000099 ex:Nordvale ;
+    cao:CAO_0000100 ex:AcmeRetail ;
+    cao:CAO_0000103 "review" ;
+    cao:CAO_0000104 "all privileged accounts used to administer the customer's hosted environment" ;
+    cao:CAO_0000105 "A completed and approved review record covering every account, each calendar month" ;
+    cao:CAO_0000097 ex:CritA2_Complete, ex:CritA2_AllAcct, ex:CritA2_Approved ;
+    cao:CAO_0000114 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000107 cao:CAO_0000234 ;
+    cao:CAO_0000098 ex:ReqA_Review_v1 .
+
+ex:ReqB_Review_v1 a owl:NamedIndividual, cao:CAO_0000019 ;
+    rdfs:label "Review privileged accounts quarterly within 15 days (Contract B v1.0)"@en ;
+    cao:CAO_0000095 ex:ProvB1_71 ;
+    cao:CAO_0000096 ex:IntB1_Review ;
+    cao:CAO_0000099 ex:Nordvale ;
+    cao:CAO_0000100 ex:BrightwaterBank ;
+    cao:CAO_0000103 "review" ;
+    cao:CAO_0000104 "all privileged accounts used to administer the customer's hosted environment" ;
+    cao:CAO_0000105 "A completed and approved review record covering every account, within fifteen days after each quarter" ;
+    cao:CAO_0000097 ex:CritB1_Complete, ex:CritB1_AllAcct, ex:CritB1_Approved ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000107 cao:CAO_0000233 .
+
+ex:EvtA_Q1_Completion a owl:NamedIndividual, cao:CAO_0000037 ;
+    rdfs:label "Completion of the Q1 2026 review for Acme Retail"@en ;
+    cao:CAO_0000118 "2026-03-19"^^xsd:date .
+
+ex:EvtA_Q1_Approval a owl:NamedIndividual, cao:CAO_0000037 ;
+    rdfs:label "Approval of the Q1 2026 review record for Acme Retail"@en ;
+    cao:CAO_0000118 "2026-03-20"^^xsd:date .
+
+ex:DlA_Q1 a owl:NamedIndividual, cao:CAO_0000038 ;
+    rdfs:label "Deadline, Acme Retail review Q1 2026"@en ;
+    cao:CAO_0000109 "Last day of the calendar quarter" ;
+    cao:CAO_0000108 "2026-03-31"^^xsd:date .
+
+ex:DlA_Q2 a owl:NamedIndividual, cao:CAO_0000038 ;
+    rdfs:label "Deadline, Acme Retail review Q2 2026"@en ;
+    cao:CAO_0000109 "Last day of the calendar quarter" ;
+    cao:CAO_0000108 "2026-06-30"^^xsd:date .
+
+ex:DlA_Jul a owl:NamedIndividual, cao:CAO_0000038 ;
+    rdfs:label "Deadline, Acme Retail review July 2026"@en ;
+    cao:CAO_0000109 "Last day of the calendar month" ;
+    cao:CAO_0000108 "2026-07-31"^^xsd:date .
+
+ex:DlA_Aug a owl:NamedIndividual, cao:CAO_0000038 ;
+    rdfs:label "Deadline, Acme Retail review August 2026"@en ;
+    cao:CAO_0000109 "Last day of the calendar month" ;
+    cao:CAO_0000108 "2026-08-31"^^xsd:date .
+
+ex:DlA_Retain a owl:NamedIndividual, cao:CAO_0000038 ;
+    rdfs:label "End of retention, Q1 2026 review record"@en ;
+    cao:CAO_0000109 "One year after approval of the review record" ;
+    cao:CAO_0000108 "2027-03-20"^^xsd:date ;
+    cao:CAO_0000110 ex:EvtA_Q1_Approval ;
+    cao:CAO_0000112 ex:EvtA_Q1_Completion, ex:EvtA_Q1_Approval ;
+    cao:CAO_0000111 "Clause 7.2 counts from approval, not from completion of the review." .
+
+ex:DlB_Q1 a owl:NamedIndividual, cao:CAO_0000038 ;
+    rdfs:label "Deadline, Brightwater review Q1 2026"@en ;
+    cao:CAO_0000109 "Fifteenth day after the end of the calendar quarter" ;
+    cao:CAO_0000108 "2026-04-15"^^xsd:date .
+
+ex:ActA_Jul_Review a owl:NamedIndividual, cao:CAO_0000036 ;
+    rdfs:label "July 2026 privileged account review for Acme Retail (performed)"@en ;
+    cao:CAO_0000118 "2026-08-06"^^xsd:date .
+
+ex:ActB_Q1_Review a owl:NamedIndividual, cao:CAO_0000036 ;
+    rdfs:label "Q1 2026 privileged account review for Brightwater Bank (performed)"@en ;
+    cao:CAO_0000118 "2026-04-08"^^xsd:date .
+
+ex:AcctA01 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 01 (fictional)"@en .
+
+ex:AcctA02 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 02 (fictional)"@en .
+
+ex:AcctA03 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 03 (fictional)"@en .
+
+ex:AcctA04 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 04 (fictional)"@en .
+
+ex:AcctA05 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 05 (fictional)"@en .
+
+ex:AcctA06 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 06 (fictional)"@en .
+
+ex:AcctA07 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 07 (fictional)"@en .
+
+ex:AcctA08 a owl:NamedIndividual, ex:PrivilegedAccount ;
+    rdfs:label "Acme Retail privileged account 08 (fictional)"@en .
+
+ex:PopA a owl:NamedIndividual, cao:CAO_0000034 ;
+    rdfs:label "Privileged accounts administering Acme Retail's environment"@en ;
+    cao:CAO_0000139 ex:AcctA01, ex:AcctA02, ex:AcctA03, ex:AcctA04, ex:AcctA05, ex:AcctA06, ex:AcctA07, ex:AcctA08 ;
+    cao:CAO_0000140 "8"^^xsd:integer ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date .
+
+ex:PopB a owl:NamedIndividual, cao:CAO_0000034 ;
+    rdfs:label "Privileged accounts administering Brightwater's environment"@en ;
+    cao:CAO_0000140 "12"^^xsd:integer ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date .
+
+ex:ScopeA a owl:NamedIndividual, cao:CAO_0000033 ;
+    rdfs:label "Scope: Contract A, hosted environment of Acme Retail"@en ;
+    cao:CAO_0000137 ex:EnvA, ex:AcmeRetail ;
+    cao:CAO_0000138 ex:PopA .
+
+ex:ScopeB a owl:NamedIndividual, cao:CAO_0000033 ;
+    rdfs:label "Scope: Contract B, hosted environment of Brightwater Bank"@en ;
+    cao:CAO_0000137 ex:EnvB, ex:BrightwaterBank ;
+    cao:CAO_0000138 ex:PopB .
+
+ex:ScopeB_DR a owl:NamedIndividual, cao:CAO_0000033 ;
+    rdfs:label "Scope: Contract B, disaster-recovery environment (not yet confirmed)"@en ;
+    cao:CAO_0000137 ex:EnvB_DR .
+
+ex:FactA_Contract a owl:NamedIndividual, cao:CAO_0000030 ;
+    rdfs:label "Contract A in force for Acme Retail"@en ;
+    cao:CAO_0000133 ex:ContractA ;
+    cao:CAO_0000134 "Contract A binds Nordvale for Acme Retail's hosted environment." ;
+    cao:CAO_0000135 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000131 "2025-12-10"^^xsd:date .
+
+ex:FactA_Hosting a owl:NamedIndividual, cao:CAO_0000028 ;
+    rdfs:label "Nordvale administers Acme Retail's hosted environment"@en ;
+    cao:CAO_0000133 ex:Nordvale ;
+    cao:CAO_0000134 "Nordvale administers Acme Retail's hosted environment with privileged accounts." ;
+    cao:CAO_0000135 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date .
+
+ex:FactB_Contract a owl:NamedIndividual, cao:CAO_0000030 ;
+    rdfs:label "Contract B in force for Brightwater Bank"@en ;
+    cao:CAO_0000133 ex:ContractB ;
+    cao:CAO_0000134 "Contract B binds Nordvale for Brightwater's hosted environment." ;
+    cao:CAO_0000135 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000131 "2025-11-20"^^xsd:date .
+
+ex:FactB_DR a owl:NamedIndividual, cao:CAO_0000031 ;
+    rdfs:label "Brightwater asked for a disaster-recovery environment"@en ;
+    cao:CAO_0000133 ex:EnvB_DR ;
+    cao:CAO_0000134 "Brightwater Bank asked Nordvale to host a disaster-recovery environment." ;
+    cao:CAO_0000135 "2026-02-01"^^xsd:date ;
+    cao:CAO_0000131 "2026-03-03"^^xsd:date .
+
+ex:ADA_Review_Q1 a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqA_Review_v1 ;
+    cao:CAO_0000120 ex:IntA1_Review ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000123 cao:CAO_0000220 ;
+    cao:CAO_0000125 ex:FactA_Contract, ex:FactA_Hosting ;
+    cao:CAO_0000127 "Contract A is in force and Nordvale administers the environment with privileged accounts." ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:ADA_Retain_Q1 a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqA_Retain_v1 ;
+    cao:CAO_0000120 ex:IntA1_Retain ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000123 cao:CAO_0000220 ;
+    cao:CAO_0000125 ex:FactA_Contract ;
+    cao:CAO_0000127 "An approved review record exists (approved 2026-03-20), which starts the retention period." ;
+    cao:CAO_0000129 "2026-03-20"^^xsd:date ;
+    cao:CAO_0000130 "2027-03-20"^^xsd:date ;
+    cao:CAO_0000131 "2026-03-21"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:ADA_Review_Q2 a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqA_Review_v1 ;
+    cao:CAO_0000120 ex:IntA1_Review ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000123 cao:CAO_0000220 ;
+    cao:CAO_0000125 ex:FactA_Contract, ex:FactA_Hosting ;
+    cao:CAO_0000127 "Version 1.0 of Contract A is in effect for the whole quarter; the amendment takes effect on 2026-07-01." ;
+    cao:CAO_0000129 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000131 "2026-04-02"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:ADA_Excl_Q2 a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqA_Excl_v1 ;
+    cao:CAO_0000120 ex:IntA1_Excl ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000123 cao:CAO_0000220 ;
+    cao:CAO_0000125 ex:FactA_Contract ;
+    cao:CAO_0000127 "Clause 7.3 is in effect and governs any exclusion proposed during the quarter." ;
+    cao:CAO_0000129 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000131 "2026-04-02"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:ADA_Review_Jul a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqA_Review_v2 ;
+    cao:CAO_0000120 ex:IntA2_Review ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000123 cao:CAO_0000220 ;
+    cao:CAO_0000125 ex:FactA_Contract, ex:FactA_Hosting ;
+    cao:CAO_0000127 "Amendment 1 makes the review monthly from 2026-07-01." ;
+    cao:CAO_0000129 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-07-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-07-02"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:ADA_Review_Aug a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqA_Review_v2 ;
+    cao:CAO_0000120 ex:IntA2_Review ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000123 cao:CAO_0000220 ;
+    cao:CAO_0000125 ex:FactA_Contract, ex:FactA_Hosting ;
+    cao:CAO_0000127 "Amendment 1 is in effect." ;
+    cao:CAO_0000129 "2026-08-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-08-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-08-01"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:ADB_Review_Q1 a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqB_Review_v1 ;
+    cao:CAO_0000120 ex:IntB1_Review ;
+    cao:CAO_0000121 ex:EnvB ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000123 cao:CAO_0000220 ;
+    cao:CAO_0000125 ex:FactB_Contract ;
+    cao:CAO_0000127 "Contract B is in force and covers the hosted environment." ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-01-05"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:ADB_DR a owl:NamedIndividual, cao:CAO_0000041 ;
+    cao:CAO_0000119 ex:ReqB_Review_v1 ;
+    cao:CAO_0000120 ex:IntB1_Review ;
+    cao:CAO_0000121 ex:EnvB_DR ;
+    cao:CAO_0000122 ex:ScopeB_DR ;
+    cao:CAO_0000123 cao:CAO_0000222 ;
+    cao:CAO_0000125 ex:FactB_DR ;
+    cao:CAO_0000127 "Applicability to the disaster-recovery environment cannot be decided yet." ;
+    cao:CAO_0000129 "2026-03-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-03-03"^^xsd:date ;
+    cao:CAO_0000128 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000126 "Whether the disaster-recovery environment is administered with privileged accounts that Contract B covers has not been confirmed." .
+
+ex:ObjPAR a owl:NamedIndividual, cao:CAO_0000050 ;
+    rdfs:label "Objective: privileged accounts are reviewed periodically and the review is approved"@en .
+
+ex:CtrlPAR a owl:NamedIndividual, cao:CAO_0000051 ;
+    rdfs:label "Nordvale privileged account review procedure (shared by Contract A and Contract B)"@en ;
+    cao:CAO_0000147 ex:ObjPAR ;
+    cao:CAO_0000148 ex:PatGagnon ;
+    cao:CAO_0000122 ex:ScopeA, ex:ScopeB .
+
+ex:CtrlArchive a owl:NamedIndividual, cao:CAO_0000051 ;
+    rdfs:label "Nordvale evidence archive (retention set to 6 months)"@en ;
+    cao:CAO_0000147 ex:ObjPAR ;
+    cao:CAO_0000148 ex:PatGagnon ;
+    cao:CAO_0000122 ex:ScopeA .
+
+ex:CtrlVault a owl:NamedIndividual, cao:CAO_0000051 ;
+    rdfs:label "Quarterly export of review records to a long-term vault (compensating)"@en ;
+    cao:CAO_0000147 ex:ObjPAR ;
+    cao:CAO_0000148 ex:PatGagnon ;
+    cao:CAO_0000122 ex:ScopeA .
+
+ex:GapRetain a owl:NamedIndividual, cao:CAO_0000054 ;
+    rdfs:label "Archive keeps records for 6 months, the contract asks for 12"@en ;
+    cao:CAO_0000155 "The archive deletes records after 6 months; clause 7.2 requires 12 months from approval." .
+
+ex:CovA1_Complete a owl:NamedIndividual, cao:CAO_0000052 ;
+    rdfs:label "Coverage of A1: review completed by quarter-end"@en ;
+    cao:CAO_0000149 ex:CritA1_Complete ;
+    cao:CAO_0000153 cao:CAO_0000226 ;
+    cao:CAO_0000150 ex:CtrlPAR ;
+    cao:CAO_0000122 ex:ScopeA .
+
+ex:CovA1_AllAcct a owl:NamedIndividual, cao:CAO_0000052 ;
+    rdfs:label "Coverage of A1: all privileged accounts reconciled to the inventory and reviewed"@en ;
+    cao:CAO_0000149 ex:CritA1_AllAcct ;
+    cao:CAO_0000153 cao:CAO_0000226 ;
+    cao:CAO_0000150 ex:CtrlPAR ;
+    cao:CAO_0000122 ex:ScopeA .
+
+ex:CovA1_Approved a owl:NamedIndividual, cao:CAO_0000052 ;
+    rdfs:label "Coverage of A1: review record approved"@en ;
+    cao:CAO_0000149 ex:CritA1_Approved ;
+    cao:CAO_0000153 cao:CAO_0000226 ;
+    cao:CAO_0000150 ex:CtrlPAR ;
+    cao:CAO_0000122 ex:ScopeA .
+
+ex:CovB1_AllAcct a owl:NamedIndividual, cao:CAO_0000052 ;
+    rdfs:label "Coverage of B1: all privileged accounts reconciled to the inventory and reviewed"@en ;
+    cao:CAO_0000149 ex:CritB1_AllAcct ;
+    cao:CAO_0000153 cao:CAO_0000226 ;
+    cao:CAO_0000150 ex:CtrlPAR ;
+    cao:CAO_0000122 ex:ScopeB .
+
+ex:CovB1_Complete a owl:NamedIndividual, cao:CAO_0000052 ;
+    rdfs:label "Coverage of B1: review completed by the fifteenth day after quarter-end"@en ;
+    cao:CAO_0000149 ex:CritB1_Complete ;
+    cao:CAO_0000153 cao:CAO_0000226 ;
+    cao:CAO_0000150 ex:CtrlPAR ;
+    cao:CAO_0000122 ex:ScopeB .
+
+ex:CovB1_Approved a owl:NamedIndividual, cao:CAO_0000052 ;
+    rdfs:label "Coverage of B1: review record approved"@en ;
+    cao:CAO_0000149 ex:CritB1_Approved ;
+    cao:CAO_0000153 cao:CAO_0000226 ;
+    cao:CAO_0000150 ex:CtrlPAR ;
+    cao:CAO_0000122 ex:ScopeB .
+
+ex:CovA_Retain a owl:NamedIndividual, cao:CAO_0000052 ;
+    rdfs:label "Coverage of A: approved record retained for one year after approval"@en ;
+    cao:CAO_0000149 ex:CritA_Retain ;
+    cao:CAO_0000153 cao:CAO_0000227 ;
+    cao:CAO_0000150 ex:CtrlArchive ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000154 ex:GapRetain ;
+    cao:CAO_0000152 ex:CtrlVault .
+
+ex:AsgA_Holder a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Nordvale is duty holder for Contract A"@en ;
+    cao:CAO_0000142 ex:Nordvale ;
+    cao:CAO_0000143 cao:CAO_0000238 ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:AsgA_Owner a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Pat Gagnon owns the review control for Contract A"@en ;
+    cao:CAO_0000142 ex:PatGagnon ;
+    cao:CAO_0000143 cao:CAO_0000240 ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:AsgA_Assessor a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Lucie Roy assesses Contract A duties"@en ;
+    cao:CAO_0000142 ex:LucieRoy ;
+    cao:CAO_0000143 cao:CAO_0000242 ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:AsgB_Holder a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Nordvale is duty holder for Contract B"@en ;
+    cao:CAO_0000142 ex:Nordvale ;
+    cao:CAO_0000143 cao:CAO_0000238 ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:AsgB_Owner a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Pat Gagnon owns the review control for Contract B"@en ;
+    cao:CAO_0000142 ex:PatGagnon ;
+    cao:CAO_0000143 cao:CAO_0000240 ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:AsgB_Assessor a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Lucie Roy assesses Contract B duties"@en ;
+    cao:CAO_0000142 ex:LucieRoy ;
+    cao:CAO_0000143 cao:CAO_0000242 ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date .
+
+ex:AsgB_Provider a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Corvid supplies the account list for Contract B"@en ;
+    cao:CAO_0000142 ex:CorvidMSP ;
+    cao:CAO_0000143 cao:CAO_0000241 ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000145 "true"^^xsd:boolean ;
+    cao:CAO_0000146 "Corvid extracts the list of privileged accounts from the customer's platform; Nordvale remains accountable for completeness." .
+
+ex:AsgB_Shared a owl:NamedIndividual, cao:CAO_0000049 ;
+    rdfs:label "Corvid shares operation of the Brightwater environment with Nordvale"@en ;
+    cao:CAO_0000142 ex:CorvidMSP ;
+    cao:CAO_0000143 cao:CAO_0000239 ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000114 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000145 "true"^^xsd:boolean ;
+    cao:CAO_0000144 ex:AsgB_Holder ;
+    cao:CAO_0000146 "Shared operation: Corvid administers the database tier." .
+
+ex:ReqA_Review_v1 cao:CAO_0000141 ex:AsgA_Holder, ex:AsgA_Owner, ex:AsgA_Assessor .
+ex:ReqB_Review_v1 cao:CAO_0000141 ex:AsgB_Holder, ex:AsgB_Owner, ex:AsgB_Assessor, ex:AsgB_Provider, ex:AsgB_Shared .
+
+ex:ProcPAR a owl:NamedIndividual, cao:CAO_0000068 ;
+    rdfs:label "Procedure: reconcile the population to the inventory, inspect the signed review record, compare dates with the deadline"@en .
+
+ex:EvA_Q1_Recon a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Q1 reconciliation of the account list to the inventory (Acme Retail)"@en ;
+    cao:CAO_0000165 ex:PatGagnon ;
+    cao:CAO_0000166 ex:EnvA ;
+    cao:CAO_0000167 cao:CAO_0000264 ;
+    cao:CAO_0000168 "2026-03-18"^^xsd:date ;
+    cao:CAO_0000169 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvA_Q1_Record a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Signed Q1 review record (Acme Retail)"@en ;
+    cao:CAO_0000165 ex:PatGagnon ;
+    cao:CAO_0000166 ex:EnvA ;
+    cao:CAO_0000167 cao:CAO_0000261 ;
+    cao:CAO_0000168 "2026-03-20"^^xsd:date ;
+    cao:CAO_0000169 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvA_Q2_Recon a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Q2 reconciliation of the account list to the inventory (Acme Retail)"@en ;
+    cao:CAO_0000165 ex:PatGagnon ;
+    cao:CAO_0000166 ex:EnvA ;
+    cao:CAO_0000167 cao:CAO_0000264 ;
+    cao:CAO_0000168 "2026-06-22"^^xsd:date ;
+    cao:CAO_0000169 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvA_Q2_Record a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Signed Q2 review record (Acme Retail)"@en ;
+    cao:CAO_0000165 ex:PatGagnon ;
+    cao:CAO_0000166 ex:EnvA ;
+    cao:CAO_0000167 cao:CAO_0000261 ;
+    cao:CAO_0000168 "2026-06-24"^^xsd:date ;
+    cao:CAO_0000169 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvA_Jul_Recon a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "July reconciliation of the account list to the inventory (Acme Retail)"@en ;
+    cao:CAO_0000165 ex:PatGagnon ;
+    cao:CAO_0000166 ex:EnvA ;
+    cao:CAO_0000167 cao:CAO_0000264 ;
+    cao:CAO_0000168 "2026-08-05"^^xsd:date ;
+    cao:CAO_0000169 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-07-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvA_Jul_Record a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Signed July review record (Acme Retail), dated after month-end"@en ;
+    cao:CAO_0000165 ex:PatGagnon ;
+    cao:CAO_0000166 ex:ActA_Jul_Review ;
+    cao:CAO_0000167 cao:CAO_0000261 ;
+    cao:CAO_0000168 "2026-08-06"^^xsd:date ;
+    cao:CAO_0000169 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-07-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvA_Excl a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Exception form for account 07 (Acme Retail)"@en ;
+    cao:CAO_0000165 ex:MarcelTremblay ;
+    cao:CAO_0000166 ex:AcctA07 ;
+    cao:CAO_0000167 cao:CAO_0000261 ;
+    cao:CAO_0000168 "2026-05-02"^^xsd:date ;
+    cao:CAO_0000169 "2026-05-02"^^xsd:date ;
+    cao:CAO_0000170 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000266 ;
+    cao:CAO_0000173 cao:CAO_0000269 ;
+    cao:CAO_0000172 "Single account named in the exception." .
+
+ex:EvB_Q1_Record a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Signed Q1 review record (Brightwater Bank)"@en ;
+    cao:CAO_0000165 ex:PatGagnon ;
+    cao:CAO_0000166 ex:ActB_Q1_Review ;
+    cao:CAO_0000167 cao:CAO_0000261 ;
+    cao:CAO_0000168 "2026-04-08"^^xsd:date ;
+    cao:CAO_0000169 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000267 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvB_Q1_List a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Privileged account list extracted by the managed service provider (Brightwater Bank)"@en ;
+    cao:CAO_0000165 ex:CorvidMSP ;
+    cao:CAO_0000166 ex:EnvB ;
+    cao:CAO_0000167 cao:CAO_0000264 ;
+    cao:CAO_0000168 "2026-04-07"^^xsd:date ;
+    cao:CAO_0000169 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000267 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:EvB_Q1_Inventory a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Platform inventory export reconciling the 12 accounts (Brightwater Bank)"@en ;
+    cao:CAO_0000165 ex:BrightwaterBank ;
+    cao:CAO_0000166 ex:EnvB ;
+    cao:CAO_0000167 cao:CAO_0000264 ;
+    cao:CAO_0000168 "2026-05-12"^^xsd:date ;
+    cao:CAO_0000169 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000270 ;
+    cao:CAO_0000174 "vault://evidence/brightwater/2026-05-12/inventory-export (access by request to the Brightwater security officer)" .
+
+ex:EvB_Q1_Approval a owl:NamedIndividual, cao:CAO_0000061 ;
+    rdfs:label "Approval of the Q1 review record (Brightwater Bank)"@en ;
+    cao:CAO_0000165 ex:DanaOkoye ;
+    cao:CAO_0000166 ex:EnvB ;
+    cao:CAO_0000167 cao:CAO_0000261 ;
+    cao:CAO_0000168 "2026-04-09"^^xsd:date ;
+    cao:CAO_0000169 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000170 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000171 cao:CAO_0000265 ;
+    cao:CAO_0000173 cao:CAO_0000269 .
+
+ex:UA_Q1_1 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Q1_Record ;
+    cao:CAO_0000176 ex:CritA1_Complete ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "Signed record dated 2026-03-20, before the deadline of 2026-03-31." .
+
+ex:UA_Q1_2 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Q1_Recon ;
+    cao:CAO_0000176 ex:CritA1_AllAcct ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "The account list was reconciled to the inventory and all eight accounts were reviewed." .
+
+ex:UA_Q1_3 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Q1_Record ;
+    cao:CAO_0000176 ex:CritA1_Approved ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "The review record carries the approval signature." .
+
+ex:FA_Q1_1 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA1_Complete ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Completed on 2026-03-19, before quarter-end." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Q1_1 ;
+    cao:CAO_0000131 "2026-04-10"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FA_Q1_2 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA1_AllAcct ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Population reconciled to the inventory; every account reviewed." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Q1_2 ;
+    cao:CAO_0000131 "2026-04-10"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FA_Q1_3 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA1_Approved ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Record approved on 2026-03-20." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Q1_3 ;
+    cao:CAO_0000131 "2026-04-10"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:AsmA_Q1 a owl:NamedIndividual, cao:CAO_0000067 ;
+    cao:CAO_0000179 ex:ReqA_Review_v1 ;
+    cao:CAO_0000180 ex:LucieRoy ;
+    cao:CAO_0000181 ex:ProcPAR ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000182 cao:CAO_0000232 ;
+    cao:CAO_0000131 "2026-04-10"^^xsd:date ;
+    cao:CAO_0000184 ex:FA_Q1_1, ex:FA_Q1_2, ex:FA_Q1_3 ;
+    cao:CAO_0000106 ex:DlA_Q1 ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:CDA_Review_Q1 a owl:NamedIndividual, cao:CAO_0000042 ;
+    cao:CAO_0000119 ex:ReqA_Review_v1 ;
+    cao:CAO_0000120 ex:IntA1_Review ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000124 cao:CAO_0000223 ;
+    cao:CAO_0000127 "All three criteria are satisfied on dated evidence of operation." ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-04-10"^^xsd:date ;
+    cao:CAO_0000128 ex:LucieRoy ;
+    cao:CAO_0000206 ex:LucieRoy ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000190 ex:AsmA_Q1 ;
+    cao:CAO_0000189 ex:FA_Q1_1, ex:FA_Q1_2, ex:FA_Q1_3 .
+
+ex:AsmA_Retain a owl:NamedIndividual, cao:CAO_0000067 ;
+    cao:CAO_0000179 ex:ReqA_Retain_v1 ;
+    cao:CAO_0000180 ex:LucieRoy ;
+    cao:CAO_0000181 ex:ProcPAR ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-03-20"^^xsd:date ;
+    cao:CAO_0000130 "2027-03-20"^^xsd:date ;
+    cao:CAO_0000182 cao:CAO_0000231 ;
+    cao:CAO_0000131 "2026-04-15"^^xsd:date ;
+    cao:CAO_0000106 ex:DlA_Retain ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:UA_Q2_1 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Q2_Record ;
+    cao:CAO_0000176 ex:CritA1_Complete ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "Signed record dated 2026-06-24, before the deadline of 2026-06-30." .
+
+ex:UA_Q2_2 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Q2_Recon ;
+    cao:CAO_0000176 ex:CritA1_AllAcct ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "All eight accounts, including account 07, were reconciled and reviewed. The proposed exclusion of account 07 had no Customer approval and was not applied." .
+
+ex:UA_Q2_3 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Q2_Record ;
+    cao:CAO_0000176 ex:CritA1_Approved ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "The review record carries the approval signature." .
+
+ex:FA_Q2_1 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA1_Complete ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Completed before quarter-end." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Q2_1 ;
+    cao:CAO_0000131 "2026-07-08"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FA_Q2_2 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA1_AllAcct ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Population reconciled; account 07 stayed in the population." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Q2_2 ;
+    cao:CAO_0000131 "2026-07-08"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FA_Q2_3 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA1_Approved ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Record approved." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Q2_3 ;
+    cao:CAO_0000131 "2026-07-08"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:AsmA_Q2 a owl:NamedIndividual, cao:CAO_0000067 ;
+    cao:CAO_0000179 ex:ReqA_Review_v1 ;
+    cao:CAO_0000180 ex:LucieRoy ;
+    cao:CAO_0000181 ex:ProcPAR ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000182 cao:CAO_0000232 ;
+    cao:CAO_0000131 "2026-07-08"^^xsd:date ;
+    cao:CAO_0000184 ex:FA_Q2_1, ex:FA_Q2_2, ex:FA_Q2_3 ;
+    cao:CAO_0000106 ex:DlA_Q2 ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:CDA_Review_Q2 a owl:NamedIndividual, cao:CAO_0000042 ;
+    cao:CAO_0000119 ex:ReqA_Review_v1 ;
+    cao:CAO_0000120 ex:IntA1_Review ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000124 cao:CAO_0000223 ;
+    cao:CAO_0000127 "All criteria satisfied under version 1.0 (quarterly)." ;
+    cao:CAO_0000129 "2026-04-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000131 "2026-07-08"^^xsd:date ;
+    cao:CAO_0000128 ex:LucieRoy ;
+    cao:CAO_0000206 ex:LucieRoy ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000190 ex:AsmA_Q2 ;
+    cao:CAO_0000189 ex:FA_Q2_1, ex:FA_Q2_2, ex:FA_Q2_3 .
+
+ex:ExA_Acct07 a owl:NamedIndividual, cao:CAO_0000075 ;
+    rdfs:label "Internal exception excluding account 07 from the Q2 review"@en ;
+    cao:CAO_0000194 ex:ReqA_Excl_v1 ;
+    cao:CAO_0000195 ex:MarcelTremblay ;
+    cao:CAO_0000196 ex:AcmeRetail ;
+    cao:CAO_0000197 cao:CAO_0000272 ;
+    cao:CAO_0000200 ex:AcctA07 ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000114 "2026-05-02"^^xsd:date ;
+    cao:CAO_0000115 "2026-06-30"^^xsd:date ;
+    cao:CAO_0000198 "A Nordvale operations manager may propose an exclusion. Clause 7.3 reserves approval to the Customer, so the exclusion has no effect without it." ;
+    cao:CAO_0000199 "Account 07 is a service account that the manager considered inactive." ;
+    cao:CAO_0000206 ex:MarcelTremblay .
+
+ex:UA_Jul_1 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Jul_Record ;
+    cao:CAO_0000176 ex:CritA2_Complete ;
+    cao:CAO_0000177 cao:CAO_0000259 ;
+    cao:CAO_0000178 "The signed record is dated 2026-08-06, six days after the deadline of 2026-07-31." .
+
+ex:UA_Jul_2 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvA_Jul_Recon ;
+    cao:CAO_0000176 ex:CritA2_AllAcct ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "The account list was reconciled to the inventory." .
+
+ex:FA_Jul_1 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA2_Complete ;
+    cao:CAO_0000187 cao:CAO_0000224 ;
+    cao:CAO_0000127 "The review was completed on 2026-08-06, after the deadline of 2026-07-31." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-07-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Jul_1 ;
+    cao:CAO_0000131 "2026-08-07"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FA_Jul_2 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritA2_AllAcct ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Population reconciled; every account reviewed." ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-07-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UA_Jul_2 ;
+    cao:CAO_0000131 "2026-08-07"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:AsmA_Jul a owl:NamedIndividual, cao:CAO_0000067 ;
+    cao:CAO_0000179 ex:ReqA_Review_v2 ;
+    cao:CAO_0000180 ex:LucieRoy ;
+    cao:CAO_0000181 ex:ProcPAR ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-07-31"^^xsd:date ;
+    cao:CAO_0000182 cao:CAO_0000232 ;
+    cao:CAO_0000131 "2026-08-07"^^xsd:date ;
+    cao:CAO_0000184 ex:FA_Jul_1, ex:FA_Jul_2 ;
+    cao:CAO_0000106 ex:DlA_Jul ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:CDA_Review_Jul a owl:NamedIndividual, cao:CAO_0000042 ;
+    cao:CAO_0000119 ex:ReqA_Review_v2 ;
+    cao:CAO_0000120 ex:IntA2_Review ;
+    cao:CAO_0000121 ex:EnvA ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000124 cao:CAO_0000224 ;
+    cao:CAO_0000127 "Deadline missed by six days; the review was later completed." ;
+    cao:CAO_0000129 "2026-07-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-07-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-08-07"^^xsd:date ;
+    cao:CAO_0000128 ex:LucieRoy ;
+    cao:CAO_0000206 ex:LucieRoy ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000190 ex:AsmA_Jul ;
+    cao:CAO_0000189 ex:FA_Jul_1, ex:FA_Jul_2 .
+
+ex:CAct_Jul a owl:NamedIndividual, cao:CAO_0000078 ;
+    rdfs:label "Corrective action: schedule monthly reviews earlier in the month"@en ;
+    cao:CAO_0000201 ex:FA_Jul_1 ;
+    cao:CAO_0000148 ex:PatGagnon ;
+    cao:CAO_0000108 "2026-09-15"^^xsd:date ;
+    cao:CAO_0000202 cao:CAO_0000276 ;
+    cao:CAO_0000203 "2026-08-20"^^xsd:date ;
+    cao:CAO_0000204 "2026-08-27"^^xsd:date ;
+    cao:CAO_0000205 ex:LucieRoy ;
+    cao:CAO_0000206 ex:PatGagnon .
+
+ex:AsmA_Aug a owl:NamedIndividual, cao:CAO_0000067 ;
+    cao:CAO_0000179 ex:ReqA_Review_v2 ;
+    cao:CAO_0000180 ex:LucieRoy ;
+    cao:CAO_0000181 ex:ProcPAR ;
+    cao:CAO_0000122 ex:ScopeA ;
+    cao:CAO_0000129 "2026-08-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-08-31"^^xsd:date ;
+    cao:CAO_0000182 cao:CAO_0000230 ;
+    cao:CAO_0000131 "2026-08-01"^^xsd:date ;
+    cao:CAO_0000106 ex:DlA_Aug ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:UB_Q1_1 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvB_Q1_Record ;
+    cao:CAO_0000176 ex:CritB1_Complete ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "Signed record dated 2026-04-08, before the deadline of 2026-04-15." .
+
+ex:UB_Q1_2a a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvB_Q1_Record ;
+    cao:CAO_0000176 ex:CritB1_AllAcct ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "A signed review exists, so a review took place." .
+
+ex:UB_Q1_2b a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvB_Q1_List ;
+    cao:CAO_0000176 ex:CritB1_AllAcct ;
+    cao:CAO_0000177 cao:CAO_0000260 ;
+    cao:CAO_0000178 "The list comes from the managed service provider and nothing shows that it is complete." .
+
+ex:UB_Q1_3 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvB_Q1_Approval ;
+    cao:CAO_0000176 ex:CritB1_Approved ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "Approval recorded by the customer on 2026-04-09." .
+
+ex:GapB_Pop a owl:NamedIndividual, cao:CAO_0000055 ;
+    rdfs:label "Missing evidence that the privileged account list is complete"@en ;
+    cao:CAO_0000155 "No inventory or platform export reconciles the list of privileged accounts to the environment, so completeness cannot be established." .
+
+ex:FB_Q1_1 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritB1_Complete ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Review completed on 2026-04-08, within fifteen days of quarter-end." ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UB_Q1_1 ;
+    cao:CAO_0000131 "2026-04-18"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FB_Q1_2 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritB1_AllAcct ;
+    cao:CAO_0000187 cao:CAO_0000225 ;
+    cao:CAO_0000127 "A signed review exists, but completeness of the account list cannot be established." ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UB_Q1_2a, ex:UB_Q1_2b ;
+    cao:CAO_0000131 "2026-04-18"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy ;
+    cao:CAO_0000154 ex:GapB_Pop .
+
+ex:FB_Q1_3 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritB1_Approved ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Approved by the customer." ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UB_Q1_3 ;
+    cao:CAO_0000131 "2026-04-18"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:AsmB_Q1 a owl:NamedIndividual, cao:CAO_0000067 ;
+    cao:CAO_0000179 ex:ReqB_Review_v1 ;
+    cao:CAO_0000180 ex:LucieRoy ;
+    cao:CAO_0000181 ex:ProcPAR ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000182 cao:CAO_0000232 ;
+    cao:CAO_0000131 "2026-04-18"^^xsd:date ;
+    cao:CAO_0000184 ex:FB_Q1_1, ex:FB_Q1_2, ex:FB_Q1_3 ;
+    cao:CAO_0000106 ex:DlB_Q1 ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:CDB_Review_Q1_1 a owl:NamedIndividual, cao:CAO_0000042 ;
+    cao:CAO_0000119 ex:ReqB_Review_v1 ;
+    cao:CAO_0000120 ex:IntB1_Review ;
+    cao:CAO_0000121 ex:EnvB ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000124 cao:CAO_0000225 ;
+    cao:CAO_0000127 "The all-accounts criterion is inconclusive because completeness of the account list is not evidenced." ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-04-18"^^xsd:date ;
+    cao:CAO_0000128 ex:LucieRoy ;
+    cao:CAO_0000206 ex:LucieRoy ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000190 ex:AsmB_Q1 ;
+    cao:CAO_0000189 ex:FB_Q1_1, ex:FB_Q1_2, ex:FB_Q1_3 .
+
+ex:CAct_B a owl:NamedIndividual, cao:CAO_0000078 ;
+    rdfs:label "Corrective action: obtain an inventory reconciliation for Brightwater"@en ;
+    cao:CAO_0000201 ex:FB_Q1_2 ;
+    cao:CAO_0000148 ex:PatGagnon ;
+    cao:CAO_0000108 "2026-05-15"^^xsd:date ;
+    cao:CAO_0000202 cao:CAO_0000276 ;
+    cao:CAO_0000203 "2026-05-12"^^xsd:date ;
+    cao:CAO_0000204 "2026-05-14"^^xsd:date ;
+    cao:CAO_0000205 ex:LucieRoy ;
+    cao:CAO_0000206 ex:PatGagnon .
+
+ex:UB_R_1 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvB_Q1_Record ;
+    cao:CAO_0000176 ex:CritB1_Complete ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "Signed record dated 2026-04-08, before the deadline of 2026-04-15." .
+
+ex:UB_R_2 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvB_Q1_Inventory ;
+    cao:CAO_0000176 ex:CritB1_AllAcct ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "The platform inventory export lists 12 accounts and matches the reviewed list." .
+
+ex:UB_R_3 a owl:NamedIndividual, cao:CAO_0000062 ;
+    cao:CAO_0000175 ex:EvB_Q1_Approval ;
+    cao:CAO_0000176 ex:CritB1_Approved ;
+    cao:CAO_0000177 cao:CAO_0000258 ;
+    cao:CAO_0000178 "Approval recorded by the customer on 2026-04-09." .
+
+ex:FB_R_1 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritB1_Complete ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Review completed on 2026-04-08." ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UB_R_1 ;
+    cao:CAO_0000131 "2026-05-15"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FB_R_2 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritB1_AllAcct ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "The inventory export received on 2026-05-12 establishes completeness." ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UB_R_2 ;
+    cao:CAO_0000131 "2026-05-15"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:FB_R_3 a owl:NamedIndividual, cao:CAO_0000070 ;
+    cao:CAO_0000186 ex:CritB1_Approved ;
+    cao:CAO_0000187 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Approved by the customer." ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000188 ex:UB_R_3 ;
+    cao:CAO_0000131 "2026-05-15"^^xsd:date ;
+    cao:CAO_0000206 ex:LucieRoy .
+
+ex:AsmB_Q1_R a owl:NamedIndividual, cao:CAO_0000067 ;
+    cao:CAO_0000179 ex:ReqB_Review_v1 ;
+    cao:CAO_0000180 ex:LucieRoy ;
+    cao:CAO_0000181 ex:ProcPAR ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000182 cao:CAO_0000232 ;
+    cao:CAO_0000131 "2026-05-15"^^xsd:date ;
+    cao:CAO_0000184 ex:FB_R_1, ex:FB_R_2, ex:FB_R_3 ;
+    cao:CAO_0000106 ex:DlB_Q1 ;
+    cao:CAO_0000206 ex:LucieRoy ;
+    cao:CAO_0000132 ex:AsmB_Q1 .
+
+ex:CDB_Review_Q1_2 a owl:NamedIndividual, cao:CAO_0000042 ;
+    cao:CAO_0000119 ex:ReqB_Review_v1 ;
+    cao:CAO_0000120 ex:IntB1_Review ;
+    cao:CAO_0000121 ex:EnvB ;
+    cao:CAO_0000122 ex:ScopeB ;
+    cao:CAO_0000124 cao:CAO_0000223 ;
+    cao:CAO_0000127 "Reassessment after the inventory export arrived on 2026-05-12; all criteria satisfied." ;
+    cao:CAO_0000129 "2026-01-01"^^xsd:date ;
+    cao:CAO_0000130 "2026-03-31"^^xsd:date ;
+    cao:CAO_0000131 "2026-05-15"^^xsd:date ;
+    cao:CAO_0000128 ex:LucieRoy ;
+    cao:CAO_0000206 ex:LucieRoy ;
+    cao:CAO_0000208 ex:SamLevesque ;
+    cao:CAO_0000190 ex:AsmB_Q1_R ;
+    cao:CAO_0000189 ex:FB_R_1, ex:FB_R_2, ex:FB_R_3 ;
+    cao:CAO_0000132 ex:CDB_Review_Q1_1 .
+
+ex:RptA_Q1 a owl:NamedIndividual, cao:CAO_0000071 ;
+    rdfs:label "Report, Acme Retail Q1 2026"@en ;
+    cao:CAO_0000191 "2026-04-12"^^xsd:date ;
+    cao:CAO_0000192 "2026-04-12"^^xsd:date ;
+    cao:CAO_0000193 ex:ADA_Review_Q1, ex:CDA_Review_Q1 ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:RptA_Q2 a owl:NamedIndividual, cao:CAO_0000071 ;
+    rdfs:label "Report, Acme Retail Q2 2026"@en ;
+    cao:CAO_0000191 "2026-07-10"^^xsd:date ;
+    cao:CAO_0000192 "2026-07-10"^^xsd:date ;
+    cao:CAO_0000193 ex:ADA_Review_Q2, ex:ADA_Excl_Q2, ex:CDA_Review_Q2 ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:RptA_Jul a owl:NamedIndividual, cao:CAO_0000071 ;
+    rdfs:label "Report, Acme Retail July 2026"@en ;
+    cao:CAO_0000191 "2026-08-10"^^xsd:date ;
+    cao:CAO_0000192 "2026-08-10"^^xsd:date ;
+    cao:CAO_0000193 ex:ADA_Review_Jul, ex:CDA_Review_Jul ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:RptB_Q1 a owl:NamedIndividual, cao:CAO_0000071 ;
+    rdfs:label "Report, Brightwater Bank Q1 2026 (as issued)"@en ;
+    cao:CAO_0000191 "2026-04-20"^^xsd:date ;
+    cao:CAO_0000192 "2026-04-20"^^xsd:date ;
+    cao:CAO_0000193 ex:ADB_Review_Q1, ex:CDB_Review_Q1_1, ex:ADB_DR ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:RptB_Q1_Rev a owl:NamedIndividual, cao:CAO_0000071 ;
+    rdfs:label "Report, Brightwater Bank Q1 2026 (reassessment)"@en ;
+    cao:CAO_0000191 "2026-05-18"^^xsd:date ;
+    cao:CAO_0000192 "2026-05-18"^^xsd:date ;
+    cao:CAO_0000193 ex:ADB_Review_Q1, ex:CDB_Review_Q1_2 ;
+    cao:CAO_0000208 ex:SamLevesque .
+
+ex:MapA1_Iso a owl:NamedIndividual, cao:CAO_0000056 ;
+    rdfs:label "Mapping: Contract A v1.0, 7.1, to ISO/IEC 27002:2022, 8.2"@en ;
+    cao:CAO_0000156 ex:ProvA1_71 ;
+    cao:CAO_0000157 ex:ProvIso_82 ;
+    cao:CAO_0000158 ex:ContractA_v1 ;
+    cao:CAO_0000159 ex:Iso27002_2022 ;
+    cao:CAO_0000160 cao:CAO_0000247 ;
+    cao:CAO_0000161 cao:CAO_0000251 ;
+    cao:CAO_0000127 "Both ask for periodic review of privileged access." ;
+    cao:CAO_0000207 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000131 "2026-01-10"^^xsd:date ;
+    cao:CAO_0000162 ex:MapA1_Iso_D1, ex:MapA1_Iso_D2 .
+
+ex:MapA1_Iso_D1 a owl:NamedIndividual, cao:CAO_0000059 ;
+    cao:CAO_0000163 cao:CAO_0000254 ;
+    cao:CAO_0000164 "The contract covers only accounts administering the customer's hosted environment; the standard covers all privileged access rights." .
+
+ex:MapA1_Iso_D2 a owl:NamedIndividual, cao:CAO_0000059 ;
+    cao:CAO_0000163 cao:CAO_0000256 ;
+    cao:CAO_0000164 "The contract fixes a calendar-quarter frequency; the standard leaves frequency to the organisation." .
+
+ex:MapB1_Iso a owl:NamedIndividual, cao:CAO_0000056 ;
+    rdfs:label "Mapping: Contract B v1.0, 7.1, to ISO/IEC 27002:2022, 8.2"@en ;
+    cao:CAO_0000156 ex:ProvB1_71 ;
+    cao:CAO_0000157 ex:ProvIso_82 ;
+    cao:CAO_0000158 ex:ContractB_v1 ;
+    cao:CAO_0000159 ex:Iso27002_2022 ;
+    cao:CAO_0000160 cao:CAO_0000247 ;
+    cao:CAO_0000161 cao:CAO_0000251 ;
+    cao:CAO_0000127 "Both ask for periodic review of privileged access." ;
+    cao:CAO_0000207 ex:SamLevesque ;
+    cao:CAO_0000206 ex:SamLevesque ;
+    cao:CAO_0000131 "2026-01-10"^^xsd:date ;
+    cao:CAO_0000162 ex:MapB1_Iso_D1, ex:MapB1_Iso_D2 .
+
+ex:MapB1_Iso_D1 a owl:NamedIndividual, cao:CAO_0000059 ;
+    cao:CAO_0000163 cao:CAO_0000254 ;
+    cao:CAO_0000164 "The contract covers only accounts administering the customer's hosted environment; the standard covers all privileged access rights." .
+
+ex:MapB1_Iso_D2 a owl:NamedIndividual, cao:CAO_0000059 ;
+    cao:CAO_0000163 cao:CAO_0000256 ;
+    cao:CAO_0000164 "The contract fixes a calendar-quarter frequency; the standard leaves frequency to the organisation." .

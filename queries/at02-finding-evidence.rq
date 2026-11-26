@@ -1,0 +1,35 @@
+# cao:CAO_0000067 = Assessment (assessment)
+# cao:CAO_0000177 = evidenceRelation (has evidence relation)
+# cao:CAO_0000178 = explanation (explanation)
+# cao:CAO_0000186 = findingCriterion (finding criterion)
+# cao:CAO_0000187 = findingOutcome (finding outcome)
+# cao:CAO_0000155 = gapDescription (gap description)
+# cao:CAO_0000188 = hasEvidenceUse (has evidence use)
+# cao:CAO_0000184 = hasFinding (has finding)
+# cao:CAO_0000154 = hasGap (has gap)
+# cao:CAO_0000122 = hasScope (has scope)
+# cao:CAO_0000127 = rationale (rationale)
+# cao:CAO_0000131 = recordedOn (recorded on)
+# cao:CAO_0000132 = supersedes (supersedes)
+# cao:CAO_0000175 = usesEvidence (uses evidence)
+# AT-02: what was found for one criterion, with the evidence used and any evidence gap, as known on %ASOF%.
+# Parameters: %SCOPE% (IRI), %CRIT% (criterion IRI), %ASOF% (date).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?critLabel ?outcome ?rationale ?gapDescription ?evidenceLabel ?relation ?explanation
+WHERE {
+  ?asm a cao:CAO_0000067 ; cao:CAO_0000122 %SCOPE% ; cao:CAO_0000131 ?ar ; cao:CAO_0000184 ?f .
+  FILTER(?ar <= "%ASOF%"^^xsd:date)
+  FILTER NOT EXISTS { ?n1 cao:CAO_0000132 ?asm ; cao:CAO_0000131 ?nr1 . FILTER(?nr1 <= "%ASOF%"^^xsd:date) }
+  ?f cao:CAO_0000186 %CRIT% ; cao:CAO_0000187 ?o ; cao:CAO_0000127 ?rationale .
+  %CRIT% rdfs:label ?critLabel .
+  ?o rdfs:label ?outcome . FILTER(lang(?outcome) = "en")
+  OPTIONAL { ?f cao:CAO_0000154 ?gap . ?gap cao:CAO_0000155 ?gapDescription }
+  OPTIONAL {
+    ?f cao:CAO_0000188 ?u . ?u cao:CAO_0000175 ?ev ; cao:CAO_0000177 ?rel ; cao:CAO_0000178 ?explanation .
+    ?ev rdfs:label ?evidenceLabel . ?rel rdfs:label ?relation . FILTER(lang(?relation) = "en")
+  }
+}
+ORDER BY ?relation

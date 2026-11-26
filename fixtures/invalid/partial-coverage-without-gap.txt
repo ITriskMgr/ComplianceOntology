@@ -1,0 +1,3 @@
+# Invalid case: partial-coverage-without-gap
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: Partial coverage must identify the remaining gap.
+REMOVE <https://leger.ca/cao/fixture/CovA_Retain> cao:CAO_0000154 <https://leger.ca/cao/fixture/GapRetain>

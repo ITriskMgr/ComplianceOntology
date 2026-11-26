@@ -1,0 +1,3 @@
+# Invalid case: sample-without-description
+# Start from fixtures/valid/fixture-nordvale.ttl and apply this change. Expected message: Evidence drawn from a sample must describe the sample.
+REMOVE <https://leger.ca/cao/fixture/EvA_Excl> cao:CAO_0000172 "Single account named in the exception."

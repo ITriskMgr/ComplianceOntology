@@ -1,0 +1,30 @@
+# cao:CAO_0000042 = ComplianceDetermination (compliance determination)
+# cao:CAO_0000190 = basedOnAssessment (based on assessment)
+# cao:CAO_0000119 = decidesRequirement (decides requirement)
+# cao:CAO_0000124 = determinationOutcome (has determination outcome)
+# cao:CAO_0000108 = dueOn (due on)
+# cao:CAO_0000106 = hasDeadline (has deadline)
+# cao:CAO_0000138 = hasPopulation (has population)
+# cao:CAO_0000122 = hasScope (has scope)
+# cao:CAO_0000129 = periodStart (period start)
+# cao:CAO_0000140 = populationSize (population size)
+# cao:CAO_0000127 = rationale (rationale)
+# cao:CAO_0000131 = recordedOn (recorded on)
+# cao:CAO_0000132 = supersedes (supersedes)
+# AT-06 (a): one control, several scopes: each scope's own determination, population, deadline and explanation, as known on %ASOF%.
+# Parameters: %CTRL% (control implementation IRI), %PSTART% (date), %ASOF% (date).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?scopeLabel ?reqLabel ?determination ?popSize ?dueOn ?rationale
+WHERE {
+  %CTRL% cao:CAO_0000122 ?scope . ?scope rdfs:label ?scopeLabel ; cao:CAO_0000138 ?pop . ?pop cao:CAO_0000140 ?popSize .
+  ?cd a cao:CAO_0000042 ; cao:CAO_0000122 ?scope ; cao:CAO_0000119 ?req ; cao:CAO_0000129 "%PSTART%"^^xsd:date ;
+      cao:CAO_0000124 ?o ; cao:CAO_0000127 ?rationale ; cao:CAO_0000131 ?cr ; cao:CAO_0000190 ?asm .
+  FILTER(?cr <= "%ASOF%"^^xsd:date)
+  FILTER NOT EXISTS { ?n1 cao:CAO_0000132 ?cd ; cao:CAO_0000131 ?nr1 . FILTER(?nr1 <= "%ASOF%"^^xsd:date) }
+  ?asm cao:CAO_0000106 ?dl . ?dl cao:CAO_0000108 ?dueOn .
+  ?req rdfs:label ?reqLabel . ?o rdfs:label ?determination . FILTER(lang(?determination) = "en")
+}
+ORDER BY ?scopeLabel

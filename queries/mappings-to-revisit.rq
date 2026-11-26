@@ -1,0 +1,17 @@
+# cao:CAO_0000056 = Mapping (mapping)
+# cao:CAO_0000158 = sourceVersion (source version)
+# cao:CAO_0000132 = supersedes (supersedes)
+# cao:CAO_0000093 = supersedesVersion (supersedes version)
+# cao:CAO_0000159 = targetVersion (target version)
+# CO-08: mappings whose source or target instrument version has since been superseded and which have not been replaced.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?label ?side ?oldVersion ?newVersion
+WHERE {
+  ?m a cao:CAO_0000056 ; rdfs:label ?label .
+  { ?m cao:CAO_0000158 ?old . BIND("source" AS ?side) } UNION { ?m cao:CAO_0000159 ?old . BIND("target" AS ?side) }
+  ?new cao:CAO_0000093 ?old . ?old rdfs:label ?oldVersion . ?new rdfs:label ?newVersion .
+  FILTER NOT EXISTS { ?m2 cao:CAO_0000132 ?m }
+}

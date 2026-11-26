@@ -1,0 +1,25 @@
+# cao:CAO_0000271 = ApprovalObtained (approval obtained)
+# cao:CAO_0000200 = affectsMember (affects member)
+# cao:CAO_0000197 = approvalStatus (has approval status)
+# cao:CAO_0000114 = effectiveFrom (effective from)
+# cao:CAO_0000115 = effectiveTo (effective to)
+# cao:CAO_0000139 = hasMember (has member)
+# cao:CAO_0000138 = hasPopulation (has population)
+# cao:CAO_0000196 = requiresApprovalFrom (requires approval from)
+# AT-05 (b): the contractual population on a date. An account leaves it only through an exception that is effective and, where approval is required, approved.
+# Parameters: %SCOPE% (IRI), %ASOF% (date).
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?acct ?label ?excluded
+WHERE {
+  %SCOPE% cao:CAO_0000138 ?pop . ?pop cao:CAO_0000139 ?acct . ?acct rdfs:label ?label .
+  BIND(
+    EXISTS { ?x1 cao:CAO_0000200 ?acct ; cao:CAO_0000114 ?f1 . OPTIONAL { ?x1 cao:CAO_0000115 ?t1 }
+             FILTER(?f1 <= "%ASOF%"^^xsd:date && (!BOUND(?t1) || ?t1 >= "%ASOF%"^^xsd:date)) ?x1 cao:CAO_0000197 cao:CAO_0000271 }
+    || EXISTS { ?x2 cao:CAO_0000200 ?acct ; cao:CAO_0000114 ?f2 . OPTIONAL { ?x2 cao:CAO_0000115 ?t2 }
+             FILTER(?f2 <= "%ASOF%"^^xsd:date && (!BOUND(?t2) || ?t2 >= "%ASOF%"^^xsd:date)) FILTER NOT EXISTS { ?x2 cao:CAO_0000196 ?ap } }
+    AS ?excluded)
+}
+ORDER BY ?acct

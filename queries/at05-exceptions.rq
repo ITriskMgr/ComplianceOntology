@@ -1,0 +1,20 @@
+# cao:CAO_0000072 = ComplianceException (compliance exception)
+# cao:CAO_0000200 = affectsMember (affects member)
+# cao:CAO_0000197 = approvalStatus (has approval status)
+# cao:CAO_0000195 = grantedBy (granted by)
+# cao:CAO_0000198 = limitsOfAuthority (limits of authority)
+# cao:CAO_0000196 = requiresApprovalFrom (requires approval from)
+# AT-05 (a): exceptions, who granted them, the approval they need, and the limits of the grantor's authority.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cao: <https://leger.ca/cao/>
+PREFIX ex: <https://leger.ca/cao/fixture/>
+SELECT ?exLabel ?kind ?grantedBy ?approver ?status ?limits ?member
+WHERE {
+  ?ex a ?k ; rdfs:label ?exLabel ; cao:CAO_0000195 ?g ; cao:CAO_0000198 ?limits .
+  ?k rdfs:subClassOf cao:CAO_0000072 ; rdfs:label ?kind . FILTER(lang(?kind) = "en")
+  ?g rdfs:label ?grantedBy .
+  OPTIONAL { ?ex cao:CAO_0000196 ?a . ?a rdfs:label ?approver }
+  OPTIONAL { ?ex cao:CAO_0000197 ?s . ?s rdfs:label ?status . FILTER(lang(?status) = "en") }
+  OPTIONAL { ?ex cao:CAO_0000200 ?member }
+}
